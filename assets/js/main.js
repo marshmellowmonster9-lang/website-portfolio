@@ -18,9 +18,6 @@ try {
 					fadeDelay: 250
 				},
 
-				// Hero background video behaviour: after the intro animations finish, crossfade the looping video in.
-				heroVideoDelay: 1600,
-
 		};
 
 	// Breakpoints.
@@ -36,25 +33,43 @@ try {
 		$window.on('load', function() {
 			window.setTimeout(function() {
 				$body.removeClass('is-preload');
-
-				// After the hero intro animations are complete, fade the background video in.
-				window.setTimeout(function() {
-					var v = document.getElementById('hero-bg-video');
-					if (v) {
-						// Ensure muted/autoplay inline behaviour, try to play and then crossfade.
-						v.muted = true;
-						v.playsInline = true;
-						var p = v.play();
-						if (p !== undefined) {
-							p.then(function() { $(v).addClass('visible'); }).catch(function() { /* Autoplay blocked, user interaction required */ });
-						} else {
-							$(v).addClass('visible');
-						}
-					}
-				}, settings.heroVideoDelay);
-
 			}, 100);
 		});
+
+		var heroVideo = document.getElementById('hero-bg-video');
+		var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		var saveData = navigator.connection && navigator.connection.saveData;
+
+		if (heroVideo && !reduceMotion && !saveData) {
+			function playHeroVideo() {
+				heroVideo.muted = true;
+				heroVideo.playsInline = true;
+				var playback = heroVideo.play();
+				if (playback && typeof playback.then === 'function') {
+					playback.then(function() {
+						$(heroVideo).addClass('visible');
+					}).catch(function() {
+						$(heroVideo).removeClass('visible');
+					});
+				} else {
+					$(heroVideo).addClass('visible');
+				}
+			}
+
+			if ('IntersectionObserver' in window) {
+				var heroObserver = new IntersectionObserver(function(entries) {
+					if (entries[0].isIntersecting) {
+						playHeroVideo();
+					} else {
+						heroVideo.pause();
+						$(heroVideo).removeClass('visible');
+					}
+				});
+				heroObserver.observe(document.getElementById('header'));
+			} else {
+				playHeroVideo();
+			}
+		}
 
 	// Dropdowns.
 		$('#nav > ul').dropotron({
@@ -72,17 +87,41 @@ try {
 		// Button.
 			$(
 				'<div id="navButton">' +
-					'<a href="#navPanel" class="toggle"></a>' +
+					'<a href="#navPanel" class="toggle" aria-label="Open navigation menu"></a>' +
 				'</div>'
 			)
 				.appendTo($body);
 
 		// Panel.
+			var $desktopBack = $('.project-nav__link').first();
+			if ($desktopBack.length) {
+				$desktopBack.empty()
+					.append('<span class="project-nav-mobile-back__arrow" aria-hidden="true">&larr;</span>')
+					.append('<span>Back to Portfolio</span>');
+			}
+
+			var navPanelContent;
+			if ($('#nav').length) {
+				navPanelContent = $('#nav').navList();
+			} else {
+				var $projectMenu = $('.project-nav__menu').first();
+				navPanelContent = '';
+				$projectMenu.find('a').each(function() {
+					var href = this.getAttribute('href');
+					var label = $(this).text();
+					navPanelContent += '<a class="link depth-0" href="' + href + '">' + label + '</a>';
+				});
+				var $back = $('.project-nav__link').first();
+				if ($back.length) {
+					navPanelContent += '<a class="link depth-0 project-nav-mobile-back" href="' + $back.attr('href') + '">' +
+						'<span class="project-nav-mobile-back__arrow" aria-hidden="true">&larr;</span><span>Back to Portfolio</span></a>';
+				}
+			}
+
 			$(
 				'<div id="navPanel">' +
-					'<nav>' +
-						$('#nav').navList() +
-					'</nav>' +
+					'<button type="button" class="nav-panel-close" aria-label="Close navigation menu">&times;</button>' +
+					'<nav>' + navPanelContent + '</nav>' +
 				'</div>'
 			)
 				.appendTo($body)
@@ -95,6 +134,12 @@ try {
 					target: $body,
 					visibleClass: 'navPanel-visible'
 				});
+
+			$('#navPanel').on('click touchend', '.nav-panel-close', function(event) {
+				event.preventDefault();
+				event.stopPropagation();
+				$body.removeClass('navPanel-visible');
+			});
 
 	// Carousels.
 		$('.carousel').each(function() {
@@ -236,42 +281,6 @@ try {
 		});
 
 		$(function() {
-			// Keep the URLs authored in the HTML; deriving them from display titles made
-			// links silently fall back to the projects anchor when a title changed.
-			var $showcase = $('.portfolio-showcase');
-			var $viewport = $showcase.find('.portfolio-showcase__viewport');
-			var $track = $showcase.find('.portfolio-showcase__track');
-			var $slides = $track.find('.portfolio-showcase__slide');
-			if ($slides.length) {
-				var $dots = $('<div class="portfolio-showcase__dots" role="tablist" aria-label="Featured project groups"></div>');
-				var groupCount = Math.min(3, Math.ceil($slides.length / 3));
-				var activeGroup = 0;
-				for (var i = 0; i < groupCount; i++) {
-					$('<button type="button" role="tab" class="portfolio-showcase__dot" aria-label="Show featured projects ' + (i + 1) + '">')
-						.attr('aria-selected', i === 0 ? 'true' : 'false')
-						.appendTo($dots);
-				}
-				$showcase.append($dots);
-				function showGroup(group) {
-					activeGroup = (group + groupCount) % groupCount;
-					var target = $slides.eq(activeGroup * 3)[0];
-					if (target) {
-						$viewport.stop().animate({ scrollLeft: target.offsetLeft }, 650);
-					}
-					$dots.children().each(function(index) {
-						$(this).attr('aria-selected', index === activeGroup ? 'true' : 'false');
-					});
-				}
-				$dots.on('click', 'button', function() {
-					showGroup($(this).index());
-				});
-				var carouselTimer = window.setInterval(function() { showGroup(activeGroup + 1); }, 9000);
-				$viewport.on('mouseenter focusin touchstart', function() { window.clearInterval(carouselTimer); });
-				$viewport.on('mouseleave focusout touchend', function() {
-					carouselTimer = window.setInterval(function() { showGroup(activeGroup + 1); }, 9000);
-				});
-			}
-
 			// Project image carousels keep one featured image and select it from the thumbnail strip.
 			$('.project-image-carousel').each(function() {
 				var $carousel = $(this);
@@ -485,34 +494,19 @@ try {
 				if (!el) return;
 				// Read data attributes (editable from HTML)
 				var dataAutoplay = $video.attr('data-autoplay');
-				var autoplay = (typeof dataAutoplay !== 'undefined') ? (String(dataAutoplay).toLowerCase() === 'true') : true; // default true
+				var autoplay = (typeof dataAutoplay !== 'undefined') && (String(dataAutoplay).toLowerCase() === 'true');
 				var dataVolume = $video.attr('data-volume');
 				var volume = (typeof dataVolume !== 'undefined') ? Math.max(0, Math.min(1, parseFloat(dataVolume))) : 0.2;
+				if (isNaN(volume)) volume = 0.2;
 				// Apply base attributes
-				el.loop = true;
+				el.loop = el.hasAttribute('loop');
 				el.playsInline = true;
 				el.controls = true;
-				// Set initial volume value (may be overridden by autoplay policy)
-				try { el.volume = volume; } catch (e) { /* ignore */ }
-				// If autoplay requested, attempt to play with audio; if blocked, fallback to muted autoplay
-				if (autoplay) {
-					el.muted = false; // request audio
-					var p = el.play();
-					if (p && typeof p.then === 'function') {
-						p.then(function(){
-							// played with audio
-						}).catch(function(){
-							// Autoplay with sound blocked -> mute and try again silently
-							el.muted = true;
-							el.play().catch(function(){ /* still blocked */ });
-						});
-					}
-				} else {
-					// Do not autoplay; ensure muted state is false so user can hear when they play
-					el.muted = false;
-				}
+				el.preload = 'none';
+				el.volume = volume;
+				el.muted = false;
 				// Expose attributes so markup reflects state
-				if (autoplay) $video.attr('data-autoplay', 'true'); else $video.attr('data-autoplay', 'false');
+				$video.attr('data-autoplay', autoplay ? 'true' : 'false');
 				$video.attr('data-volume', volume);
 			}
 
@@ -536,7 +530,7 @@ try {
 					var $section = $('<section class="project-section cinematic-video" data-cinematic-video="' + pageVideo + '"><div class="project-section__header"><h2>Cinematic Video</h2><p>Project cinematic presentation.</p></div><video class="project-video" controls playsinline></video></section>');
 					$section.find('video').attr('src', pageVideo);
 					// Allow page-level defaults for autoplay/volume via data attributes on the shell or body
-					var pageAutoplay = $shell.attr('data-cinematic-autoplay') || $('body').attr('data-cinematic-autoplay') || 'true';
+					var pageAutoplay = $shell.attr('data-cinematic-autoplay') || $('body').attr('data-cinematic-autoplay') || 'false';
 					var pageVolume = $shell.attr('data-cinematic-volume') || $('body').attr('data-cinematic-volume') || '0.2';
 					$section.find('video').attr('data-autoplay', pageAutoplay).attr('data-volume', pageVolume);
 					$section.insertAfter($shell.find('#overview'));
@@ -549,28 +543,185 @@ try {
 			// Configure any existing .project-video tags that are already present in HTML
 			$('.project-video').each(function(){ configureProjectVideo($(this)); });
 
-			// Accordion for Reveal site experiences (delegated, generic: adding HTML blocks is sufficient)
-			$(document).on('click', '.reveal-accordion .reveal-header', function(e){
-				var $item = $(this).closest('.reveal-item');
-				var $body = $item.find('.reveal-body').first();
-				var isOpen = $item.hasClass('open');
+			// Autoplay only opted-in project videos while they are visible.
+			var autoplayVideoObserver = ('IntersectionObserver' in window)
+				? new IntersectionObserver(function(entries) {
+					entries.forEach(function(entry) {
+						var video = entry.target;
+						if (entry.isIntersecting) {
+							var playback = video.play();
+							if (playback && typeof playback.catch === 'function') {
+								playback.catch(function() {
+									video.muted = true;
+									video.play().catch(function() {});
+								});
+							}
+						} else {
+							video.pause();
+						}
+					});
+				}, { rootMargin: '120px 0px' })
+				: null;
+
+			$('.project-video[data-autoplay="true"]').each(function() {
+				if (autoplayVideoObserver) autoplayVideoObserver.observe(this);
+			});
+
+			function setRevealOpen(item, isOpen) {
+				var $item = $(item);
+				var body = $item.find('.reveal-body').first().get(0);
+				var button = $item.find('.reveal-header').first().get(0);
+				if (!body || !button || $item.hasClass('open') === isOpen) return;
+
 				if (isOpen) {
-					// Collapse
-					$body.css('max-height', 0);
-					$item.removeClass('open');
-					$(this).attr('aria-expanded','false');
-				} else {
-					// Expand — allow multiple open items (keeps it flexible). If you prefer single-open, close others here.
-					var sh = $body.prop('scrollHeight') || $body[0].scrollHeight;
-					$body.css('max-height', sh + 'px');
 					$item.addClass('open');
-					$(this).attr('aria-expanded','true');
+					body.inert = false;
+					body.removeAttribute('inert');
+					body.setAttribute('aria-hidden', 'false');
+					button.setAttribute('aria-expanded', 'true');
+					window.requestAnimationFrame(function() {
+						if ($item.hasClass('open')) body.style.maxHeight = body.scrollHeight + 'px';
+					});
+				} else {
+					body.style.maxHeight = body.scrollHeight + 'px';
+					$item.removeClass('open');
+					body.inert = true;
+					body.setAttribute('inert', '');
+					body.setAttribute('aria-hidden', 'true');
+					button.setAttribute('aria-expanded', 'false');
+					window.requestAnimationFrame(function() {
+						body.style.maxHeight = '0px';
+					});
+				}
+			}
+
+			$('.reveal-item').each(function() {
+				var body = $(this).find('.reveal-body').first().get(0);
+				if (body && !$(this).hasClass('open')) {
+					body.inert = true;
+					body.setAttribute('inert', '');
+					body.setAttribute('aria-hidden', 'true');
+					body.style.maxHeight = '0px';
 				}
 			});
+
+			$(document).on('transitionend', '.reveal-body', function(event) {
+				if (event.originalEvent.propertyName === 'max-height' && $(this).closest('.reveal-item').hasClass('open')) {
+					this.style.maxHeight = 'none';
+				}
+			});
+
+			// Click-to-toggle remains available to keyboard and touch users.
+			$(document).on('click', '.reveal-accordion .reveal-header', function(e){
+				var item = $(this).closest('.reveal-item').get(0);
+				if (!item) return;
+				setRevealOpen(item, !$(item).hasClass('open'));
+			});
+
+			if ('IntersectionObserver' in window) {
+				var revealScrollFrame = null;
+				function updateRevealFromViewport() {
+					revealScrollFrame = null;
+					var viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+					var viewportCenter = viewportHeight * 0.5;
+					var activeItem = null;
+					var activeDistance = Infinity;
+
+					$('.reveal-item[data-scroll-reveal] .reveal-header').each(function() {
+						var rect = this.getBoundingClientRect();
+						if (rect.bottom <= 0 || rect.top >= viewportHeight) return;
+						var headerCenter = rect.top + (rect.height * 0.5);
+						var distance = Math.abs(headerCenter - viewportCenter);
+						if (distance < activeDistance) {
+							activeDistance = distance;
+							activeItem = $(this).closest('.reveal-item').get(0);
+						}
+					});
+
+					$('.reveal-item[data-scroll-reveal]').each(function() {
+						setRevealOpen(this, this === activeItem);
+					});
+				}
+
+				function queueRevealUpdate() {
+					if (revealScrollFrame !== null) return;
+					revealScrollFrame = window.requestAnimationFrame(updateRevealFromViewport);
+				}
+
+				var revealObserver = new IntersectionObserver(queueRevealUpdate, {
+					threshold: [0, 0.15, 0.5],
+					rootMargin: '0px'
+				});
+				$('.reveal-item[data-scroll-reveal] .reveal-header').each(function() {
+					revealObserver.observe(this);
+				});
+				$window.on('scroll.reveal-passive resize.reveal-passive', queueRevealUpdate);
+				queueRevealUpdate();
+			}
 
 			$('.project-page .project-shell').each(function() {
 				if ($(this).find('.project-footer').length) return;
 				$('<footer class="project-footer"><a class="button" href="index.html">Back to Portfolio</a></footer>').appendTo(this);
+			});
+
+			// Merge overview and key details into one project container.
+			var projectConfig = {
+				'project-city.html': { keywords: ['Unreal Engine 5', 'Environment Art', 'Cinematic Lighting'], showArtStationLink: true },
+				'rogue-directive-genesis.html': { keywords: ['Environment Art', 'Level Design', 'Unreal Engine 5'], showArtStationLink: true },
+				'reveal-the-past.html': { keywords: ['Environment Art', 'Technical Art', 'Experience Design'], showArtStationLink: false },
+				'please-wave-back.html': { keywords: ['Environment Art', 'VR Horror', 'Unity'], showArtStationLink: false },
+				'between-two-crowns.html': { keywords: ['Environment Art', 'Level Design', 'Unity'], showArtStationLink: false },
+				'post-apocalyptic-rome.html': { keywords: ['Level Design', 'Environmental Storytelling', 'Unreal Engine'], showArtStationLink: false },
+				'philippines-lyra.html': { keywords: ['Unreal Engine', 'Level Design', 'Multiplayer'], showArtStationLink: false },
+				'props.html': { keywords: ['Prop Art', 'Modelling', 'Texturing'], showArtStationLink: true },
+				'props-carnival-ticket-booth.html': { keywords: ['Prop Art', 'Environment', 'Personal Project'], showArtStationLink: true },
+				'props-sci-fi-bio-vat.html': { keywords: ['Prop Art', 'Environment', 'Sci-Fi'], showArtStationLink: false },
+				'props-radio.html': { keywords: ['Prop Art', 'Environment', 'VR'], showArtStationLink: false },
+				'props-walkman.html': { keywords: ['Prop Art', 'Environment', 'VR'], showArtStationLink: false }
+			};
+			var pageName = window.location.pathname.split('/').pop() || 'index.html';
+			var currentProject = projectConfig[pageName] || null;
+
+			if (currentProject) {
+				$('.project-hero__meta').each(function() {
+					var $meta = $(this);
+					$meta.empty();
+					currentProject.keywords.forEach(function(keyword) {
+						$meta.append($('<span></span>').text(keyword));
+					});
+				});
+				if (!$('.project-hero__meta').length && currentProject.keywords.length) {
+					var $meta = $('<div class="project-hero__meta" aria-label="Project tags"></div>');
+					currentProject.keywords.forEach(function(keyword) {
+						$meta.append($('<span></span>').text(keyword));
+					});
+					$('.project-hero__content').append($meta);
+				}
+			}
+
+			$('#overview .project-grid').each(function() {
+				var $grid = $(this);
+				if ($grid.closest('.project-overview-unified').length) return;
+
+				var $cards = $grid.children('.project-card, aside.project-card');
+				var $aside = $cards.filter('aside.project-card').first();
+				if (!$cards.length) return;
+
+				var $unified = $('<div class="project-overview-unified"></div>');
+				$cards.each(function() {
+					$(this).removeClass('project-card project-card--feature').addClass('project-overview__part');
+					if (this === $aside.get(0)) {
+						$(this).addClass('project-overview__key-details');
+						$(this).find('h3').first().text('KEY DETAILS');
+					}
+					$unified.append(this);
+				});
+				$grid.replaceWith($unified);
+
+				if (currentProject && currentProject.showArtStationLink && !$unified.find('.overview-artstation').length) {
+					$('<a class="overview-artstation" href="https://www.artstation.com/zakbrown" target="_blank" rel="noreferrer" aria-label="View Zak Brown on ArtStation"><span class="icon brands fa-artstation" aria-hidden="true"></span></a>')
+						.appendTo($unified);
+				}
 			});
 		});
 		})(jQuery);

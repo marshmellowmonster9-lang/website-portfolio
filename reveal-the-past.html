@@ -4,7 +4,7 @@
 <head>
 	<title>Reveal: The Past | Zak Brown</title>
 	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<link rel="stylesheet" href="assets/css/main.css" />
 </head>
 
@@ -14,7 +14,7 @@
 			<a class="project-nav__link" href="index.html">← Back to portfolio</a>
 			<div class="project-nav__menu">
 				<a href="#overview">Overview</a>
-				<a href="#gallery">Gallery</a>
+				<a href="#site-experiences">Site Experiences</a>
 			</div>
 		</nav>
 
@@ -79,15 +79,13 @@
 				<p>Trailer footage showing the AR experience in development.</p>
 			</div>
 			<div class="project-video-frame">
-				<video class="project-video reveal-trailer-video" controls data-autoplay="false" data-volume="0"
-					poster="images/reveal-the-past/GWRV/HomeCard.png"
-					src="images/reveal-the-past/reveal-showcase.mp4"></video>
+				<video class="project-video reveal-trailer-video" controls data-autoplay="false" data-volume="0" src="images/reveal-the-past/reveal-showcase.mp4" preload="none"></video>
 			</div>
 		</section>
 
 
 
-		<section class="project-section">
+		<section id="site-experiences" class="project-section">
 			<div class="project-section__header">
 				<h2>Site Experiences</h2>
 				<p>Internal prototypes exploring how reconstructed environments and interactive elements can support
@@ -95,13 +93,13 @@
 			</div>
 			<div class="reveal-accordion">
 				<!-- Great Witcombe -->
-				<div class="reveal-item">
-					<button class="reveal-header" aria-expanded="false"
+				<div class="reveal-item" data-scroll-reveal>
+					<button class="reveal-header" aria-expanded="false" aria-controls="great-witcombe-details"
 						style="background-image: linear-gradient(90deg, rgba(2,6,17,0.48) 0%, rgba(2,6,17,0.12) 45%, rgba(2,6,17,0.0) 100%), url('images/reveal-the-past/GWRV/HomeCard.png'); background-size: cover; background-position: center;">
 						<span class="reveal-title">Great Witcombe Roman Villa</span>
 						<span class="reveal-arrow">›</span>
 					</button>
-					<div class="reveal-body">
+					<div class="reveal-body" id="great-witcombe-details" aria-hidden="true">
 						<div class="reveal-expanded">
 							<div class="reveal-overview">
 								<h3>Overview</h3>
@@ -109,22 +107,22 @@
 									work focuses on environment composition, set dressing, vegetation and interactions
 									that guide visitor discovery.</p>
 							</div>
-							<!--<div class="reveal-cinematic">
+							<div class="reveal-cinematic">
 								<h3>Main Cinematic</h3>
 								<div class="project-video-frame">
-								    <video class="project-video" src="images/WIP/TestVideo.mp4" controls playsinline data-autoplay="true" data-volume="0"></video>
+									<video class="project-video" src="images/reveal-the-past/GWRV/RomanVilla_Video.mp4" controls playsinline preload="none" data-autoplay="false" data-volume="0.2"></video>
 								</div>
-							</div>-->
+							</div>
 							<div class="reveal-gallery">
 								<div class="project-gallery project-gallery--fullwidth">
-									<img src="images/reveal-the-past/GWRV/HomeCard.png" />
-									<img src="images/reveal-the-past/GWRV/Armoury.png" />
-									<img src="images/reveal-the-past/GWRV/Hallway_03.png" />
-									<img src="images/reveal-the-past/GWRV/Baths_02.png" />
-									<img src="images/reveal-the-past/GWRV/Baths.png" />
-									<img src="images/reveal-the-past/GWRV/Hallway_02.png" />
-									<img src="images/reveal-the-past/GWRV/TikTacToe.png" />
-									<img src="images/reveal-the-past/GWRV/Toilet.png" />
+									<img src="images/reveal-the-past/GWRV/HomeCard.png" alt="Reconstructed Great Witcombe Roman Villa environment" loading="lazy" decoding="async" />
+									<img src="images/reveal-the-past/GWRV/Armoury.png" alt="Interior armoury at Great Witcombe Roman Villa" loading="lazy" decoding="async" />
+									<img src="images/reveal-the-past/GWRV/Hallway_03.png" alt="Villa interior hallway" loading="lazy" decoding="async" />
+									<img src="images/reveal-the-past/GWRV/Baths_02.png" alt="Roman bath interior" loading="lazy" decoding="async" />
+									<img src="images/reveal-the-past/GWRV/Baths.png" alt="Roman villa bathhouse" loading="lazy" decoding="async" />
+									<img src="images/reveal-the-past/GWRV/Hallway_02.png" alt="Hallway environment detail" loading="lazy" decoding="async" />
+									<img src="images/reveal-the-past/GWRV/TikTacToe.png" alt="Interactive game within the villa experience" loading="lazy" decoding="async" />
+									<img src="images/reveal-the-past/GWRV/Toilet.png" alt="Roman villa latrine" loading="lazy" decoding="async" />
 								</div>
 							</div>
 						</div>
@@ -172,7 +170,7 @@
 					</div>
 				</div> -->
 				<!-- Brean Down -->
-				<!--<div class="reveal-item">
+				<!-- <div class="reveal-item">
 					<button class="reveal-header" aria-expanded="false"
 						style="background-image: linear-gradient(90deg, rgba(2,6,17,0.48) 0%, rgba(2,6,17,0.12) 45%, rgba(2,6,17,0.0) 100%), url('images/placeholders/pic02.jpg'); background-size: cover; background-position: center;">
 						<span class="reveal-title">Brean Down Fort</span>
@@ -252,6 +250,41 @@
 						</div>
 					</div>
 				</div> -->
+			<!-- Crickley Hill -->
+				<div class="reveal-item" data-scroll-reveal>
+					<button class="reveal-header" aria-expanded="false" aria-controls="crickley-hill-details"
+						style="background-image: linear-gradient(90deg, rgba(2,6,17,0.48) 0%, rgba(2,6,17,0.12) 45%, rgba(2,6,17,0.0) 100%), url('images/reveal-the-past/CrickleyHill/GameRender_02.png'); background-size: cover; background-position: center;">
+						<span class="reveal-title">Crickley Hill</span>
+						<span class="reveal-arrow">›</span>
+					</button>
+					<div class="reveal-body" id="crickley-hill-details" aria-hidden="true">
+						<div class="reveal-expanded">
+							<div class="reveal-overview">
+								<h3>Overview</h3>
+								<p>Roman archaeological reconstruction and interactive heritage interpretation. Focus on
+									accurate composition and visitor-centric storytelling through environment design.
+								</p>
+							</div>
+							<div class="reveal-cinematic">
+								<h3>Main Cinematic</h3>
+								<div class="project-video-frame">
+									<video class="project-video" src="images/reveal-the-past/CrickleyHill/Crickely Hill.mp4" controls playsinline preload="none"
+										data-autoplay="false" data-volume="0"></video>
+								</div>
+							</div>
+							<div class="reveal-gallery">
+								<div class="project-gallery project-gallery--fullwidth">
+									<img src="images/reveal-the-past/CrickleyHill/GameRender_01.png" alt="Crickley Hill reconstruction, exterior view" loading="lazy" decoding="async"
+										data-gallery-caption="Crickley Hill - Hero"
+										data-lightbox-caption="Crickley Hill." />
+									<img src="images/reveal-the-past/CrickleyHill/GameRender_02.png" alt="Crickley Hill reconstruction, environment detail" loading="lazy" decoding="async"
+										data-gallery-caption="Crickley Hill - Detail"
+										data-lightbox-caption="Mosaic and material studies." />
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
 			</div>
 		</section>
 
@@ -262,7 +295,7 @@
 			</div>
 			<div class="breakdown-list">
 				<div class="breakdown-item">
-					<div><img src="images/reveal-the-past/GWRV/Armoury.png" alt="Environment in Unity"></div>
+					<div><img src="images/reveal-the-past/GWRV/Armoury.png" alt="Environment in Unity" loading="lazy" decoding="async"></div>
 					<div class="breakdown-text">
 						<h3>Environment Art &amp; Set Dressing</h3>
 						<p>I reconstruct and dress environments around each location's architecture and historical
@@ -271,7 +304,7 @@
 					</div>
 				</div>
 				<div class="breakdown-item">
-					<div><img src="images/reveal-the-past/GWRV/Hallway_02.png" alt="Asset adaptation and optimisation"></div>
+					<div><img src="images/reveal-the-past/GWRV/Hallway_02.png" alt="Asset adaptation and optimisation" loading="lazy" decoding="async"></div>
 					<div class="breakdown-text">
 						<h3>Asset Adaptation &amp; Optimisation</h3>
 						<p>I adapt third-party assets, including packs from Leartes Studio and Synty Studios, for mobile
@@ -281,7 +314,7 @@
 					</div>
 				</div>
 				<div class="breakdown-item">
-					<div><img src="images/reveal-the-past/CrickleyHill/GameRender_02.png" alt="Prop used to demonstrate Shader Graph materials and ORM maps">
+					<div><img src="images/reveal-the-past/CrickleyHill/GameRender_02.png" alt="Prop used to demonstrate Shader Graph materials and ORM maps" loading="lazy" decoding="async">
 					</div>
 					<div class="breakdown-text">
 						<h3>Shader Graph and ORM</h3>
@@ -293,7 +326,7 @@
 				</div>
 				<div class="breakdown-item">
 					<div><video class="project-video" controls data-autoplay="true" data-volume="0" playsinline loop
-							src="images/reveal-the-past/RevealLogo.mp4" alt="ProgressVideo"></video></div>
+							src="images/reveal-the-past/RevealLogo.mp4" alt="ProgressVideo" preload="none"></video></div>
 					<div class="breakdown-text">
 						<h3>VFX Graph</h3>
 						<p>I create VFX that support the AR experience while meeting mobile performance constraints.
@@ -303,7 +336,7 @@
 				</div>
 				<div class="breakdown-item">
 					<div><video class="project-video" controls data-autoplay="true" data-volume="0" playsinline loop
-							src="images/reveal-the-past/character-loop.mp4" alt="ProgressVideo"></video></div>
+							src="images/reveal-the-past/character-loop.mp4" alt="ProgressVideo" preload="none"></video></div>
 					<div class="breakdown-text">
 						<h3>Character Creation, Clothing &amp; Lip-Sync</h3>
 						<p>I create historically informed characters and bespoke clothing in Character Creator 4,
@@ -323,7 +356,7 @@
 						<div class="breakdown-item">
 							<div><video class="project-video" controls data-autoplay="true" data-volume="0" playsinline
 									loop src="images/reveal-the-past/analytics-insights-loop.mp4"
-									alt="ProgressVideo"></video></div>
+									alt="ProgressVideo" preload="none"></video></div>
 							<div class="breakdown-text">
 								<div class="breakdown-text">
 									<h3>Interactive Experience Design</h3>
@@ -336,7 +369,7 @@
 						<div class="breakdown-item">
 							<div><video class="project-video" controls data-autoplay="true" data-volume="0" playsinline
 									loop src="images/reveal-the-past/reconstruction-loop.mp4"
-									alt="ProgressVideo"></video></div>
+									alt="ProgressVideo" preload="none"></video></div>
 							<div class="breakdown-text">
 								<h3>Site Research &amp; Development</h3>
 								<p>I assess potential heritage sites for AR suitability, considering historical

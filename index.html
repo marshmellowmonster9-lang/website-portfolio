@@ -9,7 +9,8 @@
 <head>
 	<title>Zak Brown | 3D Environment Artist & Level Designer</title>
 	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="description" content="Zak Brown is a 3D Environment Artist creating atmospheric real-time environments, props and interactive experiences." />
 	<link rel="stylesheet" href="assets/css/main.css" />
 	<noscript>
 		<link rel="stylesheet" href="assets/css/noscript.css" />
@@ -22,8 +23,9 @@
 		<!-- Header -->
 		<div id="header">
 
-			<video id="hero-bg-video" autoplay muted loop playsinline src="images/home-page/Portfolio_FrontPage.mp4"
-				aria-hidden="true"></video>
+			<video id="hero-bg-video" muted loop playsinline preload="none"
+				poster="images/home-page/Portfolio_FrontPage-poster.jpg" src="images/home-page/Portfolio_FrontPage-web.mp4"
+				aria-hidden="true" tabindex="-1"></video>
 
 			<!-- Inner -->
 			<div class="inner">
@@ -60,7 +62,7 @@
 				<ul>
 					<li><a href="#header">Home</a></li>
 					<li>
-						<a href="#projects" class="scrolly">Projects</a>
+						<a href="#projects" class="scrolly">Work</a>
 						<ul>
 							<li><a href="project-city.html">The Office - 1970s Detective Interior</a></li>
 							<li><a href="rogue-directive-genesis.html">Rogue Directive: Genesis</a></li>
@@ -73,6 +75,7 @@
 						</ul>
 					</li>
 					<li><a href="#showreel" class="scrolly">Showreel</a></li>
+					<li><a href="#expertise" class="scrolly">Expertise</a></li>
 					<li><a href="#about" class="scrolly">About</a></li>
 					<li><a href="#contact" class="scrolly">Contact</a></li>
 				</ul>
@@ -81,10 +84,12 @@
 		</div>
 
 		<!-- Carousel -->
-		<section class="portfolio-showcase" aria-labelledby="portfolio-showcase-title">
+		<main id="main-content">
+		<section id="projects" class="portfolio-showcase" aria-labelledby="portfolio-showcase-title">
 			<div class="portfolio-showcase__intro">
-				<h2 id="portfolio-showcase-title">Featured Projects</h2>
-				<p>Swipe through some of my professional and personal projects.</p>
+				<p class="section-kicker">Selected work / Real-time environments</p>
+				<h2 id="portfolio-showcase-title">Built to be explored.</h2>
+				<p>Real-time worlds, considered down to the last detail.</p>
 			</div>
 			<div class="portfolio-showcase__viewport">
 				<div class="portfolio-showcase__track">
@@ -92,11 +97,13 @@
 					<!-- The Office - 1970s Detective Interior -->
 					<article class="portfolio-showcase__slide">
 						<a href="project-city.html" class="portfolio-showcase__link">
-							<div class="portfolio-showcase__image"
-								style="background-image: url('images/project-city/Main.png');"></div>
+							<div class="portfolio-showcase__image">
+								<img src="images/project-city/Main.png" alt="" loading="lazy" decoding="async" />
+							</div>
 							<div class="portfolio-showcase__overlay">
+								<p class="portfolio-showcase__role">Environment art · Unreal Engine 5</p>
 								<h3>The Office - 1970s Detective Interior</h3>
-								<p>Atmospheric city-scale storytelling through environmental detail.</p>
+								<p>A lived-in detective's office shaped by prop storytelling, modular craft and cinematic light.</p>
 							</div>
 						</a>
 					</article>
@@ -104,11 +111,13 @@
 					<!-- Rogue Directive: Genesis -->
 					<article class="portfolio-showcase__slide">
 						<a href="rogue-directive-genesis.html" class="portfolio-showcase__link">
-							<div class="portfolio-showcase__image"
-								style="background-image: url('images/rogue-directive-gensis/Cinematic-01.png');"></div>
+							<div class="portfolio-showcase__image">
+								<img src="images/rogue-directive-gensis/Cinematic-01.png" alt="" loading="lazy" decoding="async" />
+							</div>
 							<div class="portfolio-showcase__overlay">
+								<p class="portfolio-showcase__role">Environment art · Level design</p>
 								<h3>Rogue Directive: Genesis</h3>
-								<p>Sci-fi spaces shaped for narrative pacing and visual intrigue.</p>
+								<p>Two sci-fi levels balancing environmental storytelling, play and real-time performance.</p>
 							</div>
 						</a>
 					</article>
@@ -116,11 +125,13 @@
 					<!-- Reveal: The-Past -->
 					<article class="portfolio-showcase__slide">
 						<a href="reveal-the-past.html" class="portfolio-showcase__link">
-							<div class="portfolio-showcase__image"
-								style="background-image: url('images/reveal-the-past/GWRV/HomeCard.png');"></div>
+							<div class="portfolio-showcase__image">
+								<img src="images/reveal-the-past/GWRV/HomeCard.png" alt="" loading="lazy" decoding="async" />
+							</div>
 							<div class="portfolio-showcase__overlay">
+								<p class="portfolio-showcase__role">Sole artist · Mobile AR</p>
 								<h3>Reveal: The Past</h3>
-								<p>The Past turns heritage interpretation into interactive AR experiences.</p>
+								<p>Reconstructed heritage environments made tangible through interactive storytelling.</p>
 							</div>
 						</a>
 					</article>
@@ -128,11 +139,13 @@
 					<!-- please-wave-back -->
 					<article class="portfolio-showcase__slide">
 						<a href="please-wave-back.html" class="portfolio-showcase__link">
-							<div class="portfolio-showcase__image"
-								style="background-image: url('images/please-wave-back/Tape.png');"></div>
+							<div class="portfolio-showcase__image">
+								<img src="images/please-wave-back/Tape.png" alt="" loading="lazy" decoding="async" />
+							</div>
 							<div class="portfolio-showcase__overlay">
+								<p class="portfolio-showcase__role">Environment art · Solo project</p>
 								<h3>Please Wave Back VR</h3>
-								<p>VR Horror experience designed for immersion and presence.</p>
+								<p>An atmospheric horror experience designed around presence and player interaction.</p>
 							</div>
 						</a>
 					</article>
@@ -140,12 +153,13 @@
 					<!-- Between Two Crowns -->
 					<article class="portfolio-showcase__slide">
 						<a href="between-two-crowns.html" class="portfolio-showcase__link">
-							<div class="portfolio-showcase__image"
-								style="background-image: url('images/between-two-crowns/Castle.png');"></div>
+							<div class="portfolio-showcase__image">
+								<img src="images/between-two-crowns/Castle.png" alt="" loading="lazy" decoding="async" />
+							</div>
 							<div class="portfolio-showcase__overlay">
+								<p class="portfolio-showcase__role">Environment art · Level design</p>
 								<h3>Between Two Crowns</h3>
-								<p>Narrative-led level design and environmental storytelling with a strong sense of
-									place.</p>
+								<p>A storybook kingdom built through evocative spaces and narrative-led level design.</p>
 							</div>
 						</a>
 					</article>
@@ -153,11 +167,13 @@
 					<!-- Props -->
 					<article class="portfolio-showcase__slide">
 						<a href="props.html" class="portfolio-showcase__link">
-							<div class="portfolio-showcase__image"
-								style="background-image: url('images/props/carnival-ticket-booth/Hero.png');"></div>
+							<div class="portfolio-showcase__image">
+								<img src="images/props/carnival-ticket-booth/Hero.png" alt="" loading="lazy" decoding="async" />
+							</div>
 							<div class="portfolio-showcase__overlay">
-								<h3>Props</h3>
-								<p>Game-ready props created for real-time environments.</p>
+								<p class="portfolio-showcase__role">Prop art · Modelling · Texturing</p>
+								<h3>PROP SHOWCASE</h3>
+								<p>A focused collection of game-ready props made for believable worlds.</p>
 							</div>
 						</a>
 					</article>
@@ -192,15 +208,71 @@
 
 		<!-- Video -->
 		<section id="showreel" class="page-section">
-			<header>
+			<header class="section-heading">
+				<p class="section-kicker">In motion / 01</p>
 				<h2>Portfolio Showreel</h2>
 			</header>
 			<div class="project-video-frame">
 				<iframe
 					src="https://www.youtube.com/embed/j8ZU0wkTEyM?si=YsuetyJRQTiDGnXC"
 					title="Zak Brown portfolio showreel"
+					loading="lazy"
 					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
 					referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+			</div>
+		</section>
+
+		<section id="expertise" class="expertise-section page-section" aria-labelledby="expertise-title">
+			<header class="section-heading">
+				<p class="section-kicker">Practice / 02</p>
+				<h2 id="expertise-title">FROM BLOCKOUT TO DELIVERY</h2>
+					<p>Environment production considered from the first spatial pass through to final optimisation and delivery.</p>
+			</header>
+			<div class="expertise-grid">
+				<article class="expertise-card">
+						<p class="expertise-card__index">01 / BLOCKOUT &amp; LEVEL DESIGN</p>
+						<h3>Blockout &amp; Level Design</h3>
+						<p>Starting from level design blockouts to establish environment layout, proportions, spatial composition and gameplay requirements.</p>
+				</article>
+				<article class="expertise-card">
+						<p class="expertise-card__index">02 / MODULAR ENVIRONMENT ART</p>
+						<h3>Modular Environment Art</h3>
+						<p>Creating and assembling modular assets, architectural elements, materials and reusable asset sets.</p>
+				</article>
+				<article class="expertise-card">
+						<p class="expertise-card__index">03 / SET DRESSING &amp; SCENE ASSEMBLY</p>
+						<h3>Set Dressing &amp; Scene Assembly</h3>
+						<p>Placing props and assets, developing materials and composition, and supporting the environment's visual storytelling.</p>
+					</article>
+					<article class="expertise-card">
+						<p class="expertise-card__index">04 / TECHNICAL ART &amp; OPTIMISATION</p>
+						<h3>Technical Art &amp; Optimisation</h3>
+						<p>Preparing and integrating assets, managing materials and lighting implementation, and considering final performance.</p>
+				</article>
+			</div>
+			<div class="expertise-tools">
+				<header class="expertise-tools__header">
+					<p class="expertise-tools__label">Tools in practice</p>
+					<h3>Production Software</h3>
+				</header>
+				<div class="expertise-tools__groups">
+					<div class="expertise-tools__group">
+						<h4>Game Engines</h4>
+						<p>Unreal Engine 5 <span>·</span> Unity 6</p>
+					</div>
+					<div class="expertise-tools__group">
+						<h4>Art &amp; Materials</h4>
+						<p>Blender <span>·</span> Substance Painter</p>
+					</div>
+					<div class="expertise-tools__group">
+						<h4>Technical Workflows</h4>
+						<p>Shader Graph <span>·</span> VFX Graph</p>
+					</div>
+					<div class="expertise-tools__group">
+						<h4>Character &amp; Animation</h4>
+						<p>Character Creator 4 <span>·</span> iClone 8</p>
+					</div>
+				</div>
 			</div>
 		</section>
 
@@ -211,35 +283,31 @@
 
 				<header class="section-heading">
 					<h2>About Me</h2>
-					<p>I'm a 3D Environment Artist passionate about creating immersive, atmospheric environments and
-						engaging experiences. With strong skills in environment art and level design, I focus on
-						crafting visually compelling spaces that enhance gameplay and storytelling.</p>
+					<p>I'm a 3D Environment Artist focused on creating believable, atmospheric spaces that support gameplay and storytelling.</p>
 				</header>
-				<a href="#" class="image featured"><img class="profile-image" src="images/CV/LinkedInPic.jpg"
-						alt="Zak Brown" /></a>
+				<div class="image featured"><img class="profile-image" src="images/CV/LinkedInPic.jpg"
+						alt="Zak Brown"  loading="lazy" decoding="async" /></div>
 				<p class="about-body-text">
-					I currently work as a 3D Environment Artist at Matt Murton Digital Ltd., where I create real-time
-					environments, design interactive AR experiences, develop visual effects (VFX), and optimise assets
-					for mobile augmented reality applications. Alongside my professional work, I continue to develop
-					personal projects in Unreal Engine 5 and Unity, expanding my skills in environment art, material
-					creation, lighting, optimisation, and interactive environment design.
+					I currently work at Matt Murton Digital Ltd. as a 3D Environment Artist, creating real-time environments,
+					interactive AR experiences and visual effects for mobile applications. I also optimise assets and materials
+					for different devices while keeping the visual quality intact.
 				</p>
 				<p class="about-body-text">
 					I graduated with a First-Class BSc (Hons) in Computer Games Design from the University of
-					Gloucestershire. During my studies, I contributed to multiple award-winning projects, including
-					Rogue Directive: Genesis, which received the Best Group Project 2026 award. My independent VR
-					project, Please Wave Back, was awarded Best Independent Project 2026, recognising my work in
-					designing an immersive virtual reality experience that explored presence and interaction.
+					Gloucestershire. I contributed to Rogue Directive: Genesis, winner of the Best Group Project 2026
+					award, and developed Please Wave Back VR, winner of the Best Independent Project 2026 award.
 				</p>
 				<p class="about-body-text">
-					I'm always looking for opportunities to learn, create impactful art, solve creative and technical
-					challenges, and collaborate with talented teams.
+					I'm continuing to develop my environment art practice through personal projects in Unreal Engine 5
+					and Unity, with particular interest in composition, material work and real-time lighting.
 				</p>
 				<footer>
 					<a href="images/CV/Zak CV for Website.pdf" class="button">View CV</a>
 				</footer>
 			</article>
 		</div>
+
+		</main>
 
 		<!-- Footer -->
 		<div id="footer">
