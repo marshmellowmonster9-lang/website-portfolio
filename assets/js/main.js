@@ -83,6 +83,19 @@ try {
 		$('.scrolly').scrolly();
 
 	// Nav.
+		$('.project-quote').remove();
+
+		// Flatten any legacy nested breakdown lists so each media/text entry is a direct sibling.
+		$('.breakdown-list').each(function() {
+			var $list = $(this);
+			$list.find('.breakdown-list').each(function() {
+				var $nested = $(this);
+				$nested.children('.breakdown-item').each(function() {
+					$list.append(this);
+				});
+				$nested.remove();
+			});
+		});
 
 		// Button.
 			$(
@@ -95,9 +108,7 @@ try {
 		// Panel.
 			var $desktopBack = $('.project-nav__link').first();
 			if ($desktopBack.length) {
-				$desktopBack.empty()
-					.append('<span class="project-nav-mobile-back__arrow" aria-hidden="true">&larr;</span>')
-					.append('<span>Back to Portfolio</span>');
+				$desktopBack.text('Back to Portfolio');
 			}
 
 			var navPanelContent;
@@ -114,7 +125,7 @@ try {
 				var $back = $('.project-nav__link').first();
 				if ($back.length) {
 					navPanelContent += '<a class="link depth-0 project-nav-mobile-back" href="' + $back.attr('href') + '">' +
-						'<span class="project-nav-mobile-back__arrow" aria-hidden="true">&larr;</span><span>Back to Portfolio</span></a>';
+						'<span>Back to Portfolio</span></a>';
 				}
 			}
 
@@ -293,9 +304,12 @@ try {
 				if (activeSlide < 0) activeSlide = 0;
 
 				function showSlide(index, restartTimer) {
-					activeSlide = (index + $thumbnails.length) % $thumbnails.length;
+					var nextIndex = (index + $thumbnails.length) % $thumbnails.length;
+					if (nextIndex === activeSlide) return;
+					activeSlide = nextIndex;
 					var $thumbnail = $thumbnails.eq(activeSlide);
-					$featured.attr('src', $thumbnail.attr('data-src'))
+					$featured
+						.attr('src', $thumbnail.attr('data-src'))
 						.attr('alt', $thumbnail.attr('data-alt') || '');
 					$thumbnails.each(function(thumbnailIndex) {
 						var isActive = thumbnailIndex === activeSlide;
@@ -316,7 +330,8 @@ try {
 				}
 
 				$carousel.on('click', '.project-image-carousel__thumbnail', function() {
-					showSlide($thumbnails.index(this), true);
+					var index = $thumbnails.index(this);
+					showSlide(index, true);
 				});
 				$carousel.on('mouseenter focusin', function() {
 					window.clearInterval(carouselTimer);
@@ -356,13 +371,28 @@ try {
 				}
 			}
 
+			function clampLightboxPan() {
+				var $media = $('#lightbox-content .lightbox-media');
+				if (!$media.length) return;
+				var maxX = Math.max(0, $media[0].offsetWidth * (lightboxZoom - 1) * 0.5);
+				var maxY = Math.max(0, $media[0].offsetHeight * (lightboxZoom - 1) * 0.5);
+				lightboxPanX = Math.max(-maxX, Math.min(maxX, lightboxPanX));
+				lightboxPanY = Math.max(-maxY, Math.min(maxY, lightboxPanY));
+			}
+
 			function applyLightboxZoom() {
 				var $media = $('#lightbox-content .lightbox-media');
 				if (!$media.length) return;
-				var zoom = Math.max(1, Math.min(lightboxZoom, 5));
-				$media.css('transform', 'translate(' + lightboxPanX + 'px, ' + lightboxPanY + 'px) scale(' + zoom + ')')
-					.toggleClass('is-zoomed', zoom > 1)
-					.css('cursor', zoom > 1 ? 'grab' : 'zoom-in');
+				if (lightboxZoom <= 1) {
+					resetLightboxZoom();
+					return;
+				}
+				clampLightboxPan();
+				$media
+					.addClass('is-zoomed')
+					.removeClass('is-dragging')
+					.css('transform', 'translate(' + lightboxPanX + 'px, ' + lightboxPanY + 'px) scale(' + lightboxZoom + ')')
+					.css('cursor', 'grab');
 			}
 
 			function renderLightbox() {
@@ -385,32 +415,6 @@ try {
 				if (lightboxCaption) {
 					$('<p class="lightbox-caption-inside"></p>').text(lightboxCaption).appendTo($frame);
 				}
-				// Attach pointer/drag/zoom handlers to the frame so both image and caption move together
-				$frame.on('click', function(e) {
-					e.preventDefault(); e.stopPropagation();
-					if (dragState.moved) { dragState.moved = false; return; }
-					if (lightboxZoom > 1) { lightboxZoom = 1; lightboxPanX = 0; lightboxPanY = 0; }
-					else { lightboxZoom = 2; }
-					applyLightboxZoom();
-				});
-				$frame.on('pointerdown', function(e) {
-					e.preventDefault(); e.stopPropagation();
-					if (lightboxZoom <= 1) return;
-					dragState.active = true; dragState.startX = e.clientX; dragState.startY = e.clientY;
-					dragState.panX = lightboxPanX; dragState.panY = lightboxPanY; dragState.moved = false;
-					$frame.addClass('is-dragging');
-				});
-				$frame.on('pointermove', function(e) {
-					if (!dragState.active) return;
-					var dx = e.clientX - dragState.startX; var dy = e.clientY - dragState.startY;
-					if (Math.abs(dx) > 1 || Math.abs(dy) > 1) dragState.moved = true;
-					lightboxPanX = dragState.panX + dx; lightboxPanY = dragState.panY + dy; applyLightboxZoom();
-				});
-				$frame.on('pointerup pointerleave pointercancel', function() { if (dragState.active) { dragState.active = false; $frame.removeClass('is-dragging'); } });
-				$frame.on('wheel', function(e) { e.preventDefault(); e.stopPropagation(); var delta = e.originalEvent.deltaY < 0 ? 0.18 : -0.18; lightboxZoom = Math.max(1, Math.min(5, lightboxZoom + delta)); if (lightboxZoom === 1) { lightboxPanX = 0; lightboxPanY = 0; } applyLightboxZoom(); });
-				$frame.on('touchstart', function(e) { if (e.originalEvent && e.originalEvent.touches && e.originalEvent.touches.length === 2) { var t1 = e.originalEvent.touches[0]; var t2 = e.originalEvent.touches[1]; touchZoomDistance = Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY) || null; } });
-				$frame.on('touchmove', function(e) { if (!e.originalEvent || !e.originalEvent.touches || e.originalEvent.touches.length !== 2 || !touchZoomDistance) return; e.preventDefault(); var t1 = e.originalEvent.touches[0]; var t2 = e.originalEvent.touches[1]; var distance = Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY) || touchZoomDistance; if (distance > 0 && touchZoomDistance > 0) { lightboxZoom = Math.max(1, Math.min(5, lightboxZoom * (distance / touchZoomDistance))); touchZoomDistance = distance; if (lightboxZoom === 1) { lightboxPanX = 0; lightboxPanY = 0; } applyLightboxZoom(); } });
-				$frame.on('touchend touchcancel', function() { touchZoomDistance = null; });
 				$frame.appendTo($content);
 			} else if (tag === 'video') {
 				var $frame = $('<div class="lightbox-media" style="position:relative; display:inline-block;"></div>');
@@ -467,11 +471,19 @@ try {
 				$('#lightbox-overlay').removeClass('visible').attr('aria-hidden','true');
 				$('#lightbox-content').empty();
 				lightboxZoom = 1;
+				lightboxPanX = 0;
+				lightboxPanY = 0;
+				dragState = { active: false, startX: 0, startY: 0, panX: 0, panY: 0, moved: false };
 				lightboxIndex = 0;
 			}
 
 			// Attach gallery click handlers
 			$(document).on('click', '.project-gallery:not(.project-gallery--links) img, .project-gallery:not(.project-gallery--links) video, .project-gallery:not(.project-gallery--links) [data-lightbox-src], .project-gallery:not(.project-gallery--links) [data-full-src], .project-gallery:not(.project-gallery--links) [data-hires-src], .breakdown-item img, .breakdown-item video', function(e){
+				e.preventDefault();
+				openLightbox($(this));
+			});
+
+			$(document).on('click', '.project-image-carousel__featured img', function(e) {
 				e.preventDefault();
 				openLightbox($(this));
 			});
@@ -486,6 +498,60 @@ try {
 				if (e.key === 'Escape') closeLightbox();
 				if ($('#lightbox-overlay').hasClass('visible') && e.key === 'ArrowLeft') moveLightbox(-1);
 				if ($('#lightbox-overlay').hasClass('visible') && e.key === 'ArrowRight') moveLightbox(1);
+			});
+
+			$(document).on('wheel', '#lightbox-content .lightbox-media', function(e) {
+				e.preventDefault();
+				var originalEvent = e.originalEvent;
+				if (!originalEvent) return;
+				var $media = $(this);
+				var rect = this.getBoundingClientRect();
+				var cursorX = originalEvent.clientX - (rect.left + rect.width * 0.5);
+				var cursorY = originalEvent.clientY - (rect.top + rect.height * 0.5);
+				var oldZoom = lightboxZoom;
+				var nextZoom = Math.max(1, Math.min(5, oldZoom * (originalEvent.deltaY < 0 ? 1.12 : 0.89)));
+				var ratio = nextZoom / oldZoom;
+				lightboxPanX = cursorX - (cursorX - lightboxPanX) * ratio;
+				lightboxPanY = cursorY - (cursorY - lightboxPanY) * ratio;
+				lightboxZoom = nextZoom;
+				applyLightboxZoom();
+			});
+
+			$(document).on('dblclick', '#lightbox-content .lightbox-media', function(e) {
+				e.preventDefault();
+				resetLightboxZoom();
+			});
+
+			$(document).on('pointerdown', '#lightbox-content .lightbox-media', function(e) {
+				if (lightboxZoom <= 1 || e.button > 0) return;
+				dragState = {
+					active: true,
+					startX: e.clientX,
+					startY: e.clientY,
+					panX: lightboxPanX,
+					panY: lightboxPanY,
+					moved: false
+				};
+				$(this).addClass('is-dragging').css('cursor', 'grabbing');
+				this.setPointerCapture && this.setPointerCapture(e.pointerId);
+			});
+
+			$(document).on('pointermove', '#lightbox-content .lightbox-media', function(e) {
+				if (!dragState.active) return;
+				e.preventDefault();
+				var dx = e.clientX - dragState.startX;
+				var dy = e.clientY - dragState.startY;
+				if (Math.abs(dx) + Math.abs(dy) > 2) dragState.moved = true;
+				lightboxPanX = dragState.panX + dx;
+				lightboxPanY = dragState.panY + dy;
+				applyLightboxZoom();
+			});
+
+			$(document).on('pointerup pointercancel', '#lightbox-content .lightbox-media', function(e) {
+				if (!dragState.active) return;
+				dragState.active = false;
+				$(this).removeClass('is-dragging').css('cursor', 'grab');
+				this.releasePointerCapture && this.releasePointerCapture(e.pointerId);
 			});
 
 			function configureProjectVideo($video) {
@@ -618,46 +684,6 @@ try {
 				setRevealOpen(item, !$(item).hasClass('open'));
 			});
 
-			if ('IntersectionObserver' in window) {
-				var revealScrollFrame = null;
-				function updateRevealFromViewport() {
-					revealScrollFrame = null;
-					var viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-					var viewportCenter = viewportHeight * 0.5;
-					var activeItem = null;
-					var activeDistance = Infinity;
-
-					$('.reveal-item[data-scroll-reveal] .reveal-header').each(function() {
-						var rect = this.getBoundingClientRect();
-						if (rect.bottom <= 0 || rect.top >= viewportHeight) return;
-						var headerCenter = rect.top + (rect.height * 0.5);
-						var distance = Math.abs(headerCenter - viewportCenter);
-						if (distance < activeDistance) {
-							activeDistance = distance;
-							activeItem = $(this).closest('.reveal-item').get(0);
-						}
-					});
-
-					$('.reveal-item[data-scroll-reveal]').each(function() {
-						setRevealOpen(this, this === activeItem);
-					});
-				}
-
-				function queueRevealUpdate() {
-					if (revealScrollFrame !== null) return;
-					revealScrollFrame = window.requestAnimationFrame(updateRevealFromViewport);
-				}
-
-				var revealObserver = new IntersectionObserver(queueRevealUpdate, {
-					threshold: [0, 0.15, 0.5],
-					rootMargin: '0px'
-				});
-				$('.reveal-item[data-scroll-reveal] .reveal-header').each(function() {
-					revealObserver.observe(this);
-				});
-				$window.on('scroll.reveal-passive resize.reveal-passive', queueRevealUpdate);
-				queueRevealUpdate();
-			}
 
 			$('.project-page .project-shell').each(function() {
 				if ($(this).find('.project-footer').length) return;
@@ -721,6 +747,13 @@ try {
 				if (currentProject && currentProject.showArtStationLink && !$unified.find('.overview-artstation').length) {
 					$('<a class="overview-artstation" href="https://www.artstation.com/zakbrown" target="_blank" rel="noreferrer" aria-label="View Zak Brown on ArtStation"><span class="icon brands fa-artstation" aria-hidden="true"></span></a>')
 						.appendTo($unified);
+				}
+
+				if (pageName === 'reveal-the-past.html') {
+					var $revealLink = $('.project-hero .external-link-icons').first();
+					if ($revealLink.length && !$unified.find('.external-link-icons').length) {
+						$revealLink.appendTo($unified);
+					}
 				}
 			});
 		});
