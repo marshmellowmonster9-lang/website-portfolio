@@ -22,7 +22,7 @@
 		<header class="project-hero"
 			style="background-image: linear-gradient(90deg, rgba(255,143,112,0.28), rgba(13,17,23,0.84) 58%, rgba(13,17,23,0.98)), url('images/props/walkman/BeautyShotPP_01.png');">
 			<div class="project-hero__content">
-				<p class="project-hero__eyebrow">Prop Art — Environment</p>
+				<p class="project-hero__eyebrow">Prop Art | Environment</p>
 				<h1>Walkman & Cassettes</h1>
 				<p>VR-ready props created for Please Wave Back, designed for clear close-range viewing on Meta Quest 3.
 				</p>
@@ -34,15 +34,13 @@
 				<div class="project-card project-card--feature">
 					<div class="project-section__header">
 						<h2>Overview</h2>
-						<p>Created for Please Wave Back VR, the Walkman and cassette props were built to withstand close
-							headset inspection while remaining suitable for a real-time VR environment. The Walkman uses
-							its own texture set, while the cassette atlas packs eight distinct cassette designs into a
-							single material. This reduces material overhead, improves batching and makes efficient use
-							of UV space, while maintaining visual variety across the props.
+						<p>Created for Please Wave Back VR, the Walkman and cassette props were built for close headset
+							viewing in a real-time VR environment. The Walkman uses its own texture set; eight cassette
+							designs share a material and texture atlas, retaining visual variety while reusing UV space.
 						</p>
 					</div>
-					<p class="project-quote">"Separate Walkman and cassette texture sets keep the asset setup clear,
-						while one shared cassette atlas supports eight distinct designs."</p>
+					<p class="project-quote">Eight cassette designs share one material and texture set, while the
+						Walkman uses a separate set.</p>
 				</div>
 				<aside class="project-card">
 					<h3>Key Details</h3>
@@ -51,8 +49,7 @@
 						<li><strong>Project:</strong> Please Wave Back VR</li>
 						<li><strong>Platform:</strong> Meta Quest 3</li>
 						<li><strong>Tools:</strong> Blender, Substance Painter, Unity 6</li>
-						<li><strong>Focus:</strong> VR-ready modelling, functional assets realistic texturing and
-							material optimisation</li>
+						<li><strong>Focus:</strong> VR-ready modelling, functional assets, texturing and material reuse</li>
 					</ul>
 				</aside>
 			</div>
@@ -124,10 +121,8 @@
 
 		<section id="breakdown" class="project-section">
 			<div class="project-section__header">
-				<h2>Technical breakdown</h2>
-				<p>Technical breakdowns covering modelling, UVs, materials, texturing, optimisation and real-time
-					presentation.
-				</p>
+				<h2>Technical Breakdown</h2>
+				<p>The breakdown shows the mesh, texture sets and shared cassette atlas in the context of a close-view VR project.</p>
 			</div>
 
 			<!-- <div class="breakdown-list">
@@ -194,13 +189,12 @@
 						</div>
 						<div class="breakdown-text">
 							<h3>Cassette Texture Sets</h3>
-							<p>Eight cassette designs share a single material and texture set, reducing material
-								overhead while retaining visual differences across each prop. The texture breakdown
+							<p>Eight cassette designs share a material and texture set, avoiding a separate material
+								and texture set for each design. The texture breakdown
 								shows the base colour, normal, metallic and roughness maps alongside a clay render.
 								Roughness variation helps distinguish the surface response of the plastic casing and
-								printed labels, creating believable differences in sheen. The UV layout also
-								demonstrates overlapping UVs, allowing multiple cassette designs to share the same
-								texture space and reduce texture memory usage.
+								printed labels, creating believable differences in sheen. The UV layout demonstrates
+								overlapping UVs, allowing multiple cassette designs to share the same texture space.
 							</p>
 						</div>
 					</div>
