@@ -41,10 +41,14 @@
 				<div class="project-card project-card--feature">
 					<div class="project-section__header">
 						<h2>Overview</h2>
-						<p>Using concept art by Alec Chalmers, I developed this 1970s detective office from blockout
-							to final presentation in Unreal Engine 5. I created the environment's architectural assets
-							and props in Blender and Substance Painter, then assembled, set dressed and lit the scene
-							in Unreal Engine.</p>
+						<p>Developed as an academic project over approximately three months, this environment
+							translates concept art by Alec Chalmers into a navigable 3D detective office. I took the
+							scene from initial blockout through to final presentation, creating the architectural
+							assets and props in Blender and Substance Painter before assembling, set dressing and
+							lighting the environment in Unreal Engine 5.<br><br>
+							I deliberately chose Unreal Engine to broaden my experience beyond Unity, focusing on
+							developing my material workflows, experimenting with vertex painting and improving my
+							real-time lighting skills.</p>
 					</div>
 				</div>
 				<aside class="project-card">
@@ -52,14 +56,17 @@
 					<ul class="project-stat-list">
 						<li><strong>Role:</strong> Environment Artist</li>
 						<li><strong>Tools:</strong> Unreal Engine 5, Blender, Substance Painter</li>
-						<li><strong>Assets:</strong> All assets were created by myself, apart from the map and wanted
+						<li><strong>Assets:</strong> All assets were created by me, apart from the map and wanted
 							poster, which were created by Alec Chalmers</li>
-						<li><strong>Focus:</strong> Modular environments, prop creation, trim sheets, vertex painting,
+						<li><strong>Concept Art:</strong> Alec Chalmers</li>
+						<li><strong>Focus:</strong> Modular construction, material workflows, vertex painting,
 							set dressing and lighting</li>
 					</ul>
 				</aside>
 			</div>
 		</section>
+
+		<hr class="section-divider" aria-hidden="true" />
 
 		<section id="cinematic-video" class="project-section cinematic-video">
 			<div class="project-section__header">
@@ -74,6 +81,8 @@
 					referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
 			</div>
 		</section>
+
+		<hr class="section-divider" aria-hidden="true" />
 
 		<section id="gallery" class="project-section project-gallery--fullwidth">
 			<div class="project-section__header">
@@ -92,66 +101,84 @@
 			</div>
 		</section>
 
+		<hr class="section-divider" aria-hidden="true" />
+
 		<section id="breakdown" class="project-section">
 			<div class="project-section__header">
 				<h2>Technical Breakdown</h2>
-				<p>Technical breakdowns covering modular workflows, vertex painting, materials and lighting.</p>
+				<p>A look at the environment's construction, materials, composition and final lighting.</p>
 			</div>
 
 			<div class="breakdown-list">
 				<div class="breakdown-item">
-					<div><img src="images/project-city/Values.jpeg" alt="Values" loading="lazy" decoding="async"></div>
+					<div><img src="images/project-city/Assets_With.jpeg" alt="Modular environment assets" loading="lazy" decoding="async" /></div>
 					<div class="breakdown-text">
-						<h3>Lighting & Atmosphere</h3>
-						<p>Lighting was used as a primary storytelling and composition tool. High-contrast lighting,
-							volumetric effects and post-processing were combined to establish the noir-inspired
-							atmosphere and direct attention towards key areas of the scene.<br>
-
-							The environment was also built as a first-person walkthrough, with spatial audio used to
-							support the sense of place through ambient city noise, mechanical sounds and subtle
-							environmental effects like smoke from a burning cigarette.</p>
-					</div>
-				</div>
-				<div class="breakdown-item">
-					<div><img src="images/project-city/RenderWithMaps.png" alt="RenderWithMaps"  loading="lazy" decoding="async" /></div>
-					<div class="breakdown-text">
-						<h3>Hero Prop</h3>
-						<p>The tape recorder was developed as a hero prop and focal point within the environment. The
-							asset uses efficiently laid-out UVs and packed texture maps to maximise texture space while
-							maintaining detailed close-up presentation.</p>
+						<h3>Modular Asset Showcase</h3>
+						<p>The environment was constructed using modular architectural pieces alongside reusable
+							props, and bespoke elements where required. This approach allowed assets to
+							be reused across the scene while maintaining visual variation through composition, set
+							dressing and material variation.<br><br>
+							Decals were also used to break up repetition and introduce additional surface detail,
+							reinforcing the aged, lived-in character of the 1970s setting.<br><br>
+							The variation built into these assets could support a wider modular police-station kit,
+							including additional detective offices and other station interiors, without requiring
+							every space to be built from scratch.</p>
 					</div>
 				</div>
 				<div class="breakdown-item">
 					<div><img src="images/project-city/VertexPainting.png" alt="Vertex painting and trim sheet materials" loading="lazy" decoding="async" /></div>
 					<div class="breakdown-text">
-						<h3>Vertex Painting &amp; Trim Sheets</h3>
+						<h3>Vertex Painting, Trim Sheets &amp; Materials</h3>
 						<p>Trim sheets were used across the architectural elements to create reusable materials and
-							maintain consistency across the environment. Vertex painting was used to create exposed
-							brickwork, adding variation and surface detail to the walls without requiring unique
-							textures for every asset.<br>
-							Decals were also used to break up repetition and add additional surface detail, helping
-							reinforce the aged 1970s setting.</p>
+							maintain consistent texel density throughout the environment. Vertex painting allowed
+							exposed brickwork to blend into surrounding wall surfaces, adding material variation
+							without requiring unique textures for individual assets.<br><br>
+							Parallax Occlusion Mapping was also applied to the brickwork to experiment with
+							creating apparent surface depth through the material, without modelling additional
+							detail directly into the geometry.</p>
+					</div>
+				</div>
+				<div class="breakdown-item">
+					<div><img src="images/project-city/RenderWithMaps.png" alt="Tape recorder texture maps" loading="lazy" decoding="async" /></div>
+					<div class="breakdown-text">
+						<h3>Hero Prop</h3>
+						<p>The tape recorder was modelled and textured as a hero prop and focal point in the
+							detective's office. Its efficient UV layout and packed texture maps maximise the
+							available texture space while retaining enough detail for close-up presentation.<br><br>
+							During the first-person walkthrough, the prop's placement, lighting and spatial audio
+							help draw the player's attention to it naturally as they explore the environment.</p>
 					</div>
 				</div>
 				<div class="breakdown-item">
 					<div><img src="images/project-city/TapeRecorderDesk.jpeg" alt="Tape recorder and case files arranged on the detective's desk" loading="lazy" decoding="async" /></div>
 					<div class="breakdown-text">
 						<h3>Set Dressing &amp; Environmental Storytelling</h3>
-						<p>The environment was designed to imply a narrative through its props and composition.
-							Paperwork, photographs, weapons and general office clutter were deliberately arranged
-							to suggest officers working on an active murder investigation.<br>
-							The placement of the hero props creates a visual focal point, using composition and
-							lighting to guide the player's eye through the scene.</p>
+						<p>The environment was designed to communicate a narrative through its props and
+							composition. Paperwork, photographs, weapons and general office clutter were
+							deliberately arranged to suggest officers working on an active murder investigation.
+							Smaller objects, including pens and guns, create subtle leading lines through the scene,
+							helping guide the player's eye towards important areas and focal points.<br><br>
+							Diegetic details offer clues about the victim, the circumstances surrounding the murder,
+							possible motives and potential suspects. These details invite the player to interpret
+							the investigation through the environment rather than relying entirely on direct
+							exposition.</p>
 					</div>
 				</div>
 				<div class="breakdown-item">
-					<div><img src="images/project-city/Assets_With.jpeg" alt="Modular environment assets" loading="lazy" decoding="async" /></div>
+					<div><img src="images/project-city/Values.jpeg" alt="Noir-inspired lighting in the detective office" loading="lazy" decoding="async"></div>
 					<div class="breakdown-text">
-						<h3>Modular Asset Showcase</h3>
-						<p>The environment was constructed using modular architectural pieces alongside modular
-							props, with a focus on reusability and a few bespoke elements. This allowed assets to be
-							reused across the scene while maintaining visual variation through composition, set
-							dressing and vertex painting.</p>
+						<h3>Lighting &amp; Atmosphere</h3>
+						<p>Lighting was used as a primary storytelling and composition tool. High-contrast
+							lighting, volumetric effects and post-processing establish the noir-inspired atmosphere
+							and direct attention towards key areas of the scene.<br><br>
+							Following feedback from my university lecturers, I introduced warmer tones to evoke the
+							light of an approaching sunrise. This suggests the detectives have been working through
+							the night, adding a sense of elapsed time and reinforcing the persistence, fatigue and
+							urgency of the investigation. The shift in colour also creates a contrasting atmosphere,
+							conveying the pressure of continuing the work as morning approaches.<br><br>
+							The environment was built as a first-person walkthrough. Spatial audio, including
+							ambient city noise and mechanical sounds, supports the sense of place, while smoke from a
+							burning cigarette adds a visual environmental detail.</p>
 					</div>
 				</div>
 				<div class="breakdown-item">
@@ -159,8 +186,9 @@
 							playsinline loop src="images/project-city/Progress.mp4" preload="none"></video></div>
 					<div class="breakdown-text">
 						<h3>Progress Video</h3>
-						<p>This breakdown follows the environment's development from initial blockout through modelling,
-							texturing, set dressing, lighting and post-processing.</p>
+						<p>The video tracks the scene's visual development, showing how the initial blockout was
+							refined into the final environment through modelling, texturing and lighting
+							passes.</p>
 					</div>
 				</div>
 			</div>

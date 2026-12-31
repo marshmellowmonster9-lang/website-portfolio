@@ -41,15 +41,18 @@
 				<div class="project-card project-card--feature">
 					<div class="project-section__header">
 						<h2>Overview</h2>
-						<p>Please Wave Back is an independently developed VR horror prototype created in Unity 6 for
-							Meta Quest 3 as part of my final-year dissertation, which received the Best Independent
-							Project 2026 award at the University of Gloucestershire.<br>
+						<p><strong>Best Independent Project 2026 - University of Gloucestershire</strong><br>
 
-							I developed all aspects of the project including environment art, level design, interactive
-							experience design,
-							lighting, VFX, audio and technical implementation. The project demonstrates my approach to
-							building atmospheric, playable environments while working within the technical constraints
-							of standalone VR.</p>
+							Please Wave Back is an independently developed VR horror experience created in Unity 6 for
+							Meta Quest 3 as part of my final-year university dissertation. I developed the environment
+							art, level design and interactive experience, including lighting, VFX, spatial audio and
+							VR technical implementation.<br>
+
+							The forest environment, procedural ground materials and VR interactions were designed
+							together to create an atmospheric, playable experience within the constraints of standalone
+							VR. Custom SpeedTree vegetation, Substance Designer materials and Meta XR SDK Building
+							Blocks were selected and integrated as deliberate production decisions for the target
+							platform.</p>
 					</div>
 				</div>
 				<aside class="project-card">
@@ -58,7 +61,7 @@
 						<li><strong>Role:</strong> Environment Artist & Solo Developer</li>
 						<li><strong>Platform:</strong> Meta Quest 3</li>
 						<li><strong>Tools:</strong> Unity 6, Blender, Substance Designer, Substance Painter, Shader
-							Graph, SpeedTree</li>
+							Graph, SpeedTree, Meta XR SDK with Building Blocks</li>
 						<li><strong>Focus:</strong> Environment Art, Level Design, Lighting, VFX, Audio, VR Interaction
 							Design
 							and Optimisation</li>
@@ -66,6 +69,8 @@
 				</aside>
 			</div>
 		</section>
+
+		<hr class="section-divider" aria-hidden="true" />
 
 		<section id="cinematic-video" class="project-section cinematic-video">
 			<div class="project-section__header">
@@ -80,6 +85,8 @@
 					referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
 			</div>
 		</section>
+
+		<hr class="section-divider" aria-hidden="true" />
 
 		<section id="gallery" class="project-section">
 			<div class="project-section__header">
@@ -99,6 +106,8 @@
 			</div>
 		</section>
 
+		<hr class="section-divider" aria-hidden="true" />
+
 		<section id="breakdown" class="project-section">
 			<div class="project-section__header">
 				<h2>Technical Breakdown</h2>
@@ -112,12 +121,15 @@
 					<div class="breakdown-text">
 						<h3>Vegetation & Environment Art</h3>
 						<p>
-							The forest environment combines custom assets, vegetation, atlas materials and set
-							dressing to create a cohesive and atmospheric setting.<br>
+							The forest environment was developed using custom vegetation, environmental assets and
+							considered set dressing to establish a cohesive and atmospheric setting.<br>
 
-							SpeedTree was used to create and optimise the tree assets, with LODs and billboard
-							techniques used to improve performance at different player viewing distances. Vegetation
-							placement was also used to control sightlines and frame areas of interest.
+							SpeedTree was used to create the tree assets, providing greater control over their structure,
+							appearance and optimisation. LODs and billboard techniques were incorporated to manage
+							vegetation detail across different viewing distances and to account for the requirements of
+							standalone VR. Vegetation placement was then used as part of the environment composition,
+							framing sightlines, controlling visibility and directing the player's attention towards areas
+							of interest.
 						</p>
 					</div>
 				</div>
@@ -127,11 +139,14 @@
 						<div><img src="images/please-wave-back/SubstanceDesigner.png" alt="Substance Designer" loading="lazy" decoding="async"></div>
 						<div class="breakdown-text">
 							<h3>Materials &amp; Surface Detail</h3>
-							<p>Custom ground materials were created in Substance Designer to introduce variation and
-								surface detail while maintaining a consistent visual style.
+							<p>Substance Designer was used to develop custom procedural ground materials for the forest
+								environment. This gave me greater control over surface detail and material variation,
+								allowing the ground to complement the surrounding vegetation and establish a consistent
+								visual style.<br>
 
-								Materials were developed for real-time VR, balancing surface quality with texture memory
-								and performance requirements.</p>
+								The materials were developed for real-time VR, requiring consideration of surface quality,
+								texture memory and rendering requirements alongside the needs of the wider environment.
+							</p>
 						</div>
 					</div>
 				</div>
@@ -142,11 +157,14 @@
 						<div class="breakdown-text">
 							<h3>Props &amp; Environmental Storytelling</h3>
 							<p>
-								Bespoke props were modelled, textured and dressed throughout the environment to
-								establish the setting and provide visual points of interest.
+								Bespoke props were modelled, textured and placed throughout the forest to establish the
+								setting and provide visual points of interest. The cassette recorder is one of the key
+								narrative objects, offering a recognisable detail that encourages the player to notice
+								and investigate the environment.<br>
 
-								Prop placement and set dressing were used to support environmental storytelling while
-								maintaining a consistent visual language across the scene.
+								Prop placement and set dressing were used to support environmental storytelling and
+								player discovery, using scale, composition and contrast to maintain a consistent visual
+								language while revealing details through exploration.
 							</p>
 						</div>
 					</div>
@@ -157,12 +175,14 @@
 							<div class="breakdown-text">
 								<h3>Lighting &amp; Atmosphere</h3>
 								<p>
-									Lighting was designed to establish mood, control visibility and direct player
-									attention throughout the environment.
+									Dynamic lighting, volumetric fog and atmospheric effects were used to create depth
+									throughout the forest and control what the player can see. Fog and shadow help reveal
+									and obscure environmental features, while areas of stronger contrast draw attention
+									to routes, props and points of interest.<br>
 
-									Dynamic lighting, volumetric fog and atmospheric effects were combined to create
-									depth and controlled visibility. Lightning effects were created using Unity VFX
-									Graph and integrated with the wider environmental systems.
+									Lighting changes and lightning effects reinforce the horror atmosphere and alter the
+									player's perception of the environment from a first-person VR viewpoint. These effects
+									were integrated with the wider scene rather than treated as isolated visual additions.
 								</p>
 							</div>
 						</div>
@@ -171,15 +191,18 @@
 							<div class="breakdown-item">
 								<div><img src="images/please-wave-back/Lunch.png" alt="Interactive Design"  loading="lazy" decoding="async" /></div>
 								<div class="breakdown-text">
-									<h3>Interactive Experience Design</h3>
+									<h3>VR Interaction &amp; Experience Design</h3>
 									<p>
-										The experience was designed around exploration, observation and player response,
-										using environment layout and interactive systems to control pacing and tension.
+											The experience was developed specifically for standalone VR on Meta Quest 3. Meta's
+											XR SDK Building Blocks provided the foundation for core VR functionality within
+											Unity, including the interaction setup, which I integrated with the wider project
+											and used as the basis for player-focused experience design.<br>
 
-										The Watcher responds directly to player behaviour, creating a clear
-										cause-and-effect relationship between player actions and the environment.
-										Sightlines, encounters and feedback were designed together to create a cohesive
-										player experience.
+											Exploration, observation and player response informed the layout, encounters and
+											pacing. The Watcher responds to player behaviour, creating project-specific
+											feedback that changes the experience in response to the player. Sightlines,
+											encounters and environmental reactions were considered together from the player's
+											first-person viewpoint.
 									</p>
 								</div>
 							</div>
@@ -190,14 +213,16 @@
 									<div class="breakdown-text">
 										<h3>VFX &amp; Audio</h3>
 										<p>
-											Real-time VFX and spatial audio were used to make the environment feel
-											reactive and reinforce atmosphere.<br>
+											Bats, flies, cockroaches, fog and lightning were created with Unity VFX Graph
+											and Unity's particle system. These effects add motion and visual
+											unpredictability to the forest, helping the environment feel reactive and
+											drawing attention to changes in the player's surroundings.<br>
 
-											Bats, flies, cockroaches, fog and lightning were created using Unity VFX
-											Graph and Unity's particle system, adding motion and unpredictability to the
-											environment and helping increase player immersion. Spatial
-											audio, ambient forest sounds and thunder reinforced environmental awareness
-											and complemented the visual design.
+											Spatial audio, ambient forest sounds and thunder provide a complementary
+											cueing system, guiding player awareness and reinforcing tension through
+											changes in what can be seen and heard. Visual and audio feedback were used
+											together to support the horror atmosphere and the project's first-person
+											experience.
 										</p>
 									</div>
 								</div>

@@ -71,6 +71,16 @@ try {
 			}
 		}
 
+		var contactForm = document.getElementById('contact-form');
+		if (contactForm) {
+			contactForm.addEventListener('submit', function() {
+				var contactStatus = document.getElementById('contact-status');
+				if (contactStatus) {
+					contactStatus.textContent = 'Check your email app for the prepared message and send it there to complete your enquiry. If no draft opens, use the email link in Get in Touch.';
+				}
+			});
+		}
+
 	// Dropdowns.
 		$('#nav > ul').dropotron({
 			mode: 'fade',
@@ -80,7 +90,9 @@ try {
 		});
 
 	// Scrolly.
-		$('.scrolly').scrolly();
+		$('.scrolly').scrolly({
+			speed: reduceMotion ? 0 : 500
+		});
 
 	// Nav.
 		$('.project-quote').remove();
@@ -692,38 +704,21 @@ try {
 
 			// Merge overview and key details into one project container.
 			var projectConfig = {
-				'project-city.html': { keywords: ['Unreal Engine 5', 'Environment Art', 'Cinematic Lighting'], showArtStationLink: true },
-				'rogue-directive-genesis.html': { keywords: ['Environment Art', 'Level Design', 'Unreal Engine 5'], showArtStationLink: true },
-				'reveal-the-past.html': { keywords: ['Environment Art', 'Technical Art', 'Experience Design'], showArtStationLink: false },
-				'please-wave-back.html': { keywords: ['Environment Art', 'VR Horror', 'Unity'], showArtStationLink: false },
-				'between-two-crowns.html': { keywords: ['Environment Art', 'Level Design', 'Unity'], showArtStationLink: false },
-				'post-apocalyptic-rome.html': { keywords: ['Level Design', 'Environmental Storytelling', 'Unreal Engine'], showArtStationLink: false },
-				'philippines-lyra.html': { keywords: ['Unreal Engine', 'Level Design', 'Multiplayer'], showArtStationLink: false },
-				'props.html': { keywords: ['Prop Art', 'Modelling', 'Texturing'], showArtStationLink: true },
-				'props-carnival-ticket-booth.html': { keywords: ['Prop Art', 'Environment', 'Personal Project'], showArtStationLink: true },
-				'props-sci-fi-bio-vat.html': { keywords: ['Prop Art', 'Environment', 'Sci-Fi'], showArtStationLink: false },
-				'props-radio.html': { keywords: ['Prop Art', 'Environment', 'VR'], showArtStationLink: false },
-				'props-walkman.html': { keywords: ['Prop Art', 'Environment', 'VR'], showArtStationLink: false }
+				'project-city.html': { showArtStationLink: true },
+				'rogue-directive-genesis.html': { showArtStationLink: true },
+				'reveal-the-past.html': { showArtStationLink: false },
+				'please-wave-back.html': { showArtStationLink: false },
+				'between-two-crowns.html': { showArtStationLink: false },
+				'post-apocalyptic-rome.html': { showArtStationLink: false },
+				'philippines-lyra.html': { showArtStationLink: false },
+				'props.html': { showArtStationLink: true },
+				'props-carnival-ticket-booth.html': { showArtStationLink: true },
+				'props-sci-fi-bio-vat.html': { showArtStationLink: false },
+				'props-radio.html': { showArtStationLink: false },
+				'props-walkman.html': { showArtStationLink: false }
 			};
 			var pageName = window.location.pathname.split('/').pop() || 'index.html';
 			var currentProject = projectConfig[pageName] || null;
-
-			if (currentProject) {
-				$('.project-hero__meta').each(function() {
-					var $meta = $(this);
-					$meta.empty();
-					currentProject.keywords.forEach(function(keyword) {
-						$meta.append($('<span></span>').text(keyword));
-					});
-				});
-				if (!$('.project-hero__meta').length && currentProject.keywords.length) {
-					var $meta = $('<div class="project-hero__meta" aria-label="Project tags"></div>');
-					currentProject.keywords.forEach(function(keyword) {
-						$meta.append($('<span></span>').text(keyword));
-					});
-					$('.project-hero__content').append($meta);
-				}
-			}
 
 			$('#overview .project-grid').each(function() {
 				var $grid = $(this);

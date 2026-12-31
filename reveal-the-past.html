@@ -14,7 +14,9 @@
 			<a class="project-nav__link" href="index.html">← Back to portfolio</a>
 			<div class="project-nav__menu">
 				<a href="#overview">Overview</a>
+				<a href="#cinematic-video">Reveal: The Past Trailer</a>
 				<a href="#site-experiences">Site Experiences</a>
+				<a href="#technical-breakdown">Technical Breakdown</a>
 			</div>
 		</nav>
 
@@ -23,10 +25,9 @@
 			<div class="project-hero__content">
 				<p class="project-hero__eyebrow">Professional AR Development</p>
 				<h1>Reveal: The Past</h1>
-				<p class="project-hero__sub">Reveal: The Past is a mobile AR experience for exploring heritage sites
-					through reconstructed environments, characters and interactive storytelling. I am the sole artist,
-					working alongside three developers. My work includes environment art, props, characters, animation,
-					VFX and materials in Unity 6.</p>
+				<p class="project-hero__sub">Reveal: The Past is a mobile AR experience interpreting heritage through
+					reconstructed environments and interactive storytelling. As the project's sole artist, I develop
+					its visual content alongside a team of three developers.</p>
 				<div class="project-hero__meta-row">
 					<div class="project-hero__meta" aria-label="Project tags">
 						<span>Environment Art</span>
@@ -49,13 +50,15 @@
 				<div class="project-card">
 					<div class="project-section__header">
 						<h2>Overview</h2>
-						<p>Reveal: The Past is a mobile AR experience that interprets heritage through reconstructed
-							environments and interactive storytelling. I am the sole artist, working alongside three
-							developers. My work includes environments, set dressing, props, characters, animation, VFX
-							and materials in Unity 6. Current work
-							includes internal prototypes for Great Witcombe Roman Villa, Gloucester Cathedral, Brean
-							Down Fort, Chedworth Roman Villa and Crickley Hill; these are not commissioned or live site
-							experiences.</p>
+						<p>As the project's sole artist, working alongside three developers, I produce and develop
+							visual content across multiple historical locations. My work spans environment and prop
+							art, character creation, animation, VFX, materials and production workflows.</p>
+						<p>The central production challenge is delivering high-quality, realistic visuals within the
+							performance, memory and download limits of mobile AR. I adapt assets and develop
+							project-specific workflows with those constraints in mind throughout production.</p>
+						<p>Current work includes internal prototypes for Great Witcombe Roman Villa, Gloucester
+							Cathedral, Brean Down Fort, Chedworth Roman Villa and Crickley Hill. These are not
+							commissioned or live site experiences.</p>
 					</div>
 
 
@@ -75,6 +78,8 @@
 			</div>
 		</section>
 
+		<hr class="section-divider" aria-hidden="true" />
+
 		<section id="cinematic-video" class="project-section cinematic-video"
 			data-cinematic-video="images/reveal-the-past/reveal-showcase.mp4">
 			<div class="project-section__header">
@@ -87,7 +92,7 @@
 			</div>
 		</section>
 
-
+		<hr class="section-divider" aria-hidden="true" />
 
 		<section id="site-experiences" class="project-section">
 			<div class="project-section__header">
@@ -104,7 +109,7 @@
 							<span class="reveal-title">Great Witcombe Roman Villa</span>
 							<span class="reveal-subtitle">Roman villa reconstruction</span>
 						</span>
-						<span class="reveal-arrow">›</span>
+						<span class="reveal-arrow" aria-hidden="true">›</span>
 					</button>
 					<div class="reveal-body" id="great-witcombe-details" aria-hidden="true">
 						<div class="reveal-expanded">
@@ -116,7 +121,7 @@
 							</div>
 							<div class="reveal-cinematic">
 								<h3>MAIN CINEMATIC</h3>
-								<div class="project-video-frame">
+								<div class="project-video-frame reveal-cinematic__video">
 									<iframe src="https://www.youtube.com/embed/j8ZU0wkTEyM?si=YsuetyJRQTiDGnXC"
 										title="The Office - 1970s Detective Interior walkthrough"
 										allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -321,105 +326,169 @@
 			</div> -->
 		</section>
 
-		<section class="project-section">
+		<hr class="section-divider" aria-hidden="true" />
+
+		<section id="technical-breakdown" class="project-section">
 			<div class="project-section__header">
 				<h2>Technical Breakdown</h2>
-				<p>The production pipeline behind the environments, assets and real-time AR experiences.</p>
+				<p>Production decisions for delivering high-quality historical visuals within mobile AR constraints.</p>
 			</div>
 			<div class="breakdown-list">
 				<div class="breakdown-item">
-					<div><img src="images/reveal-the-past/GWRV/Armoury.png" alt="Environment in Unity" loading="lazy"
-							decoding="async"></div>
+					<div>
+						<img src="images/reveal-the-past/GWRV/Armoury.png"
+							alt="Set-dressed interior at Great Witcombe Roman Villa" loading="lazy" decoding="async">
+					</div>
 					<div class="breakdown-text">
-						<h3>Environment Art &amp; Set Dressing</h3>
-						<p>I reconstruct and dress environments around each location's architecture and historical
-							context. Composition, asset placement and environmental detail create convincing spaces
-							while supporting the visitor experience.</p>
+						<h3>Environment Art &amp; Asset Adaptation</h3>
+						<p>As the sole artist working across multiple historical locations, I produce and assemble
+							environments with adaptable, reusable assets. Where sites share a period, suitable
+							content can be reused between experiences, including Roman-period assets shared by Great
+							Witcombe and Chedworth Roman Villas. Reuse reduces duplicated work while assets are
+							adapted to each location to maintain historical and visual consistency.</p>
+						<p>Company-provided asset packs, particularly from Leartes Studio, are a starting point where
+							appropriate. They often need further adaptation to meet the project's visual
+							requirements, including changes to geometry and materials, retopology or mesh adaptation
+							where necessary, and adjustments to their overall presentation.</p>
 					</div>
 				</div>
 				<div class="breakdown-item">
-					<div><img src="images/reveal-the-past/GWRV/Hallway_02.png" alt="Asset adaptation and optimisation"
-							loading="lazy" decoding="async"></div>
+					<div><img src="images/reveal-the-past/GWRV/Hallway_02.png"
+							alt="Hallway environment detail from Great Witcombe Roman Villa" loading="lazy"
+							decoding="async"></div>
 					<div class="breakdown-text">
-						<h3>Asset Adaptation &amp; Optimisation</h3>
-						<p>I adapt third-party assets, including packs from Leartes Studio and Synty Studios, for mobile
-							AR by adjusting models, materials, textures and shaders to meet performance requirements.
-							I also match their visual styles where needed to keep each experience cohesive.
-						</p>
+						<h3>Mobile Optimisation</h3>
+						<p>Creating realistic environments for mobile AR means balancing visual quality with strict
+							hardware, memory and download constraints. I select preparation and optimisation methods
+							according to each asset rather than applying every process across the board. These can
+							include mesh optimisation or retopology, trim sheets, texture atlasing, mesh and texture
+							baking in Unity, and reducing unnecessary geometry, texture or material complexity.</p>
+						<p>Site content and its assets are downloaded dynamically as visitors access individual
+							experiences. Keeping asset sizes manageable helps reduce download overhead and friction
+							for users, while preserving the visual fidelity the experience requires.</p>
 					</div>
 				</div>
 				<div class="breakdown-item">
 					<div><img src="images/reveal-the-past/CrickleyHill/GameRender_02.png"
-							alt="Prop used to demonstrate Shader Graph materials and ORM maps" loading="lazy"
-							decoding="async">
-					</div>
+							alt="Crickley Hill render used to show custom materials and ORM" loading="lazy"
+							decoding="async"></div>
 					<div class="breakdown-text">
-						<h3>Shader Graph and ORM</h3>
-						<p>I created and optimised Unity Shader Graph materials for mobile AR, including wind, dissolve
-							and baked lighting effects. For assets, I use ORM (ambient occlusion, roughness and
-							metallic) maps
-							with custom shaders to control material response and balance visual quality with runtime
-							performance.</p>
+						<h3>Custom Materials, Shader Graph &amp; ORM</h3>
+						<p>I developed a custom Reveal shader workflow for ORM texturing after testing it against the
+							project's asset requirements and finding it gave me the most realistic material results.
+							An ORM map combines ambient occlusion, roughness and metallic data in one texture, giving
+							artists control over material response without treating those channels as separate maps.</p>
+						<p>Separately, I have created and adapted Unity Shader Graph materials for effects including
+							wind, dissolve and baked lighting. These targeted materials support the visual treatment
+							of environments and effects while keeping the real-time material setup appropriate for
+							mobile AR.</p>
+					</div>
+				</div>
+				<div class="breakdown-item">
+					<div><img src="images/reveal-the-past/GWRV/Hallway_03.png"
+							alt="Lit interior environment render from Great Witcombe Roman Villa"
+							loading="lazy" decoding="async"></div>
+					<div class="breakdown-text">
+						<h3>Runtime Lighting &amp; Prefab Lightmapping</h3>
+						<p>The application loads site content into the main scene as prefabs, so those objects could
+							not rely on conventional scene-baked lightmap assignments being present at runtime.
+							Working with the developers, I helped establish a workflow to bake lighting for
+							individual prefabs, store the associated lightmap data with each prefab and apply that
+							data when it is loaded. The runtime loading integration was a collaborative effort with
+							the developers.</p>
+						<p>Bakery's lighting data also includes ambient occlusion, which required changes to the
+							custom Reveal shader so the baked result rendered correctly. I used subgraphs to keep the
+							Bakery Volume Graph organised and readable. Together, this work made baked lighting
+							usable with dynamically loaded prefabs.</p>
 					</div>
 				</div>
 				<div class="breakdown-item">
 					<div><video class="project-video" controls data-autoplay="true" data-volume="0" playsinline loop
-							src="images/reveal-the-past/RevealLogo.mp4" alt="ProgressVideo" preload="none"></video>
+							src="images/reveal-the-past/RevealLogo.mp4" aria-label="VFX Graph SDF-based Reveal logo effect"
+							preload="none"></video>
 					</div>
 					<div class="breakdown-text">
-						<h3>VFX Graph</h3>
-						<p>I create VFX that support the AR experience while meeting mobile performance constraints.
-							For the Reveal logo, I generated a signed distance field (SDF) from the model and used it
-							to shape particles, combining VFX Graph with a custom dissolve shader.</p>
+						<h3>VFX Graph &amp; Custom Reveal Effect</h3>
+						<p>The main Reveal effect brief called for particles to attach to a mesh and progressively
+							reveal the object beneath them. I researched and tested different approaches before
+							settling on Signed Distance Fields (SDFs) to define the mesh shape and control particle
+							spawning and distribution. I then used turbulence to vary particle movement, developed
+							a dissolve for the underlying mesh and added emission along its edges to strengthen the
+							reveal. Testing these elements together let me build an effect for the brief rather than
+							relying on a predefined treatment.</p>
+						<p>The accompanying clip demonstrates this workflow using the Reveal logo as an example. An SDF generated from the logo's model shapes the VFX Graph particle effect, while a custom dissolve shader reveals the underlying mesh.</p>
 					</div>
 				</div>
 				<div class="breakdown-item">
 					<div><video class="project-video" controls data-autoplay="true" data-volume="0" playsinline loop
-							src="images/reveal-the-past/character-loop.mp4" alt="ProgressVideo" preload="none"></video>
+							src="images/reveal-the-past/character-loop.mp4" aria-label="Reveal character in a scene"
+							preload="none"></video>
 					</div>
 					<div class="breakdown-text">
-						<h3>Character Creation, Clothing &amp; Lip-Sync</h3>
-						<p>I create historically informed characters and bespoke clothing in Character Creator 4,
-							then develop animations in iClone 8 and Blender for AR interactions. I prepare characters
-							for real-time lip-sync, test text-to-speech options and use a custom test script to tune
-							viseme timing before handing assets and findings to the development team.</p>
+						<h3>Character Creation &amp; Clothing</h3>
+						<p>Character creation sat outside my main specialism as an environment artist, so I learned
+							Character Creator 4 and additional workflows to meet the project's needs. I create and
+							prepare characters and animations for AR interactions in Character Creator 4, iClone
+							and Blender.
+							I began with the Headshot plugin, but automated results varied. Recreating facial
+							appearances manually in Character Creator gave me a more consistent basis for the cast.</p>
+						<p>To work around wardrobe limitations, I learned to create custom clothing and hair,
+							extracted suitable garments from existing asset packs and combined reusable components
+							with my own assets. I built a modular clothing and hair library that makes later character
+							production more efficient and repeatable.</p>
 					</div>
 				</div>
+				<div class="breakdown-item">
+					<div><img class="lipsync-placeholder" src="images/reveal-the-past/GWRV/Armoury.png"
+							alt="Existing project image used temporarily while lip-sync comparison media is prepared"
+							loading="lazy" decoding="async"></div>
+					<div class="breakdown-text">
+						<h3>Lip-Sync &amp; Dynamic Text-to-Speech</h3>
+						<p>Achieving lip-sync for Character Creator characters required a workflow for speech that
+							was not pre-baked. I researched and tested alternatives, then identified an existing
+							open-source text-to-speech repository originally developed for VRChat. I adapted its
+							approach to work with Character Creator characters; I did not create the original
+							repository or the underlying speech technology.</p>
+						<p>I compared the resulting lip-sync with Character Creator's AccuLIPS system and found
+							comparable results in my testing. This demonstrated that the adapted workflow could
+							support dynamically generated speech with quality comparable to pre-baked dialogue.
+							The image is a temporary project placeholder, not a lip-sync comparison.</p>
+					</div>
+				</div>
+			</div>
+		</section>
 
-				<!-- Additional Responsibilities -->
-				<section class="project-section">
-					<div class="project-section__header">
-						<h2>Additional Responsibilities</h2>
-						<p>Additional skills that support the environment art and prototype development.</p>
+		<section class="project-section">
+			<div class="project-section__header">
+				<h2>Additional Responsibilities</h2>
+				<p>Creative planning and research that shape the content and direction of each experience.</p>
+			</div>
+			<div class="breakdown-list">
+				<div class="breakdown-item">
+					<div><video class="project-video" controls data-autoplay="true" data-volume="0" playsinline loop
+							src="images/reveal-the-past/analytics-insights-loop.mp4"
+							aria-label="Interactive experience design footage" preload="none"></video></div>
+					<div class="breakdown-text">
+						<h3>Interactive Experience Design</h3>
+						<p>I plan how visitors engage with each location and how its interactions connect and
+							flow. I consider historical relevance, the assets and visual content needed, and the
+							end-user journey. I present proposed designs to the wider team and incorporate their
+							feedback into the direction of the experience.</p>
 					</div>
-					<div class="breakdown-list">
-						<div class="breakdown-item">
-							<div><video class="project-video" controls data-autoplay="true" data-volume="0" playsinline
-									loop src="images/reveal-the-past/analytics-insights-loop.mp4" alt="ProgressVideo"
-									preload="none"></video></div>
-							<div class="breakdown-text">
-								<div class="breakdown-text">
-									<h3>Interactive Experience Design</h3>
-									<p>I design experiences around how visitors move through and interact with each
-										site. Environment layout, character encounters and interactive storytelling
-										guide discovery without relying solely on exposition.</p>
-								</div>
-							</div>
-						</div>
-						<div class="breakdown-item">
-							<div><video class="project-video" controls data-autoplay="true" data-volume="0" playsinline
-									loop src="images/reveal-the-past/reconstruction-loop.mp4" alt="ProgressVideo"
-									preload="none"></video></div>
-							<div class="breakdown-text">
-								<h3>Site Research &amp; Development</h3>
-								<p>I assess potential heritage sites for AR suitability, considering historical
-									significance, visitor experience, technical feasibility and sustainability.
-									This research has informed internal pitches for future locations.
-								</p>
-							</div>
-						</div>
+				</div>
+				<div class="breakdown-item">
+					<div><video class="project-video" controls data-autoplay="true" data-volume="0" playsinline loop
+							src="images/reveal-the-past/reconstruction-loop.mp4"
+							aria-label="Heritage site research and reconstruction footage" preload="none"></video></div>
+					<div class="breakdown-text">
+						<h3>Site Research &amp; Development</h3>
+						<p>I research potential locations by examining their historical significance and suitability
+							for interactive interpretation. I also consider technical feasibility and the visitor
+							experience the site could support. This historical, creative and practical research
+							informs proposals that I present to the team for consideration.</p>
 					</div>
-				</section>
+				</div>
+			</div>
 		</section>
 
 

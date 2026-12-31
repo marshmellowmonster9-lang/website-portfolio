@@ -14,6 +14,7 @@
 			<a class="project-nav__link" href="index.html">← Back to portfolio</a>
 			<div class="project-nav__menu">
 				<a href="#overview" class="scrolly">Overview</a>
+				<a href="#level-design" class="scrolly">Level Design</a>
 				<a href="#showreel" class="scrolly">Cinematic Video</a>
 				<a href="#gallery" class="scrolly">Gallery</a>
 				<a href="#breakdown" class="scrolly">Technical Breakdown</a>
@@ -41,14 +42,14 @@
 				<div class="project-card project-card--feature">
 					<div class="project-section__header">
 						<h2>Overview</h2>
-						<p>Rogue Directive: Genesis is a sci-fi action game developed in Unity 6 as part of my
-							final-year university project at the University of Gloucestershire, where it received the
-							Best Group Project 2026 award.
+						<p>Rogue Directive: Genesis is a sci-fi action game developed in Unity 6 as part of my final-year
+							university group project at the University of Gloucestershire. Developed by a six-person
+							team over approximately four months, the project received the Best Group Project 2026 award.
 
-							As an Environment Artist and Level Designer, I was responsible for the environment art and
-							level design of Level 2: Orbital Breach and Level 3: The Vault. I developed both
-							environments from initial blockout through to final playable implementation, including
-							modular assets, props, set dressing, lighting and post-processing.
+							As an Environment Artist and Level Designer, I was responsible for developing the
+							environments for Level 2: Orbital Breach and Level 3: The Vault. I developed both levels
+							from initial blockout through to final playable implementation, covering modular asset
+							creation, prop development, set dressing, lighting, post-processing and level design.
 						</p>
 					</div>
 				</div>
@@ -65,6 +66,8 @@
 		</section>
 
 		<!-- Video -->
+		<hr class="section-divider" aria-hidden="true" />
+
 		<section id="showreel" class="page-section cinematic-video">
 			<header class="project-section__header">
 				<h2>Cinematic Video</h2>
@@ -77,6 +80,8 @@
 					referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
 			</div>
 		</section>
+
+		<hr class="section-divider" aria-hidden="true" />
 
 		<section id="gallery" class="project-section project-gallery--fullwidth">
 			<div class="project-section__header">
@@ -103,102 +108,127 @@
 			</div>
 		</section>
 
+		<hr class="section-divider" aria-hidden="true" />
+
 		<section id="breakdown" class="project-section">
 			<div class="project-section__header">
 				<h2>Technical Breakdown</h2>
 				<p>Technical breakdowns covering modular workflows, materials, shaders, lighting and optimisation
-					techniques.</p>
+					techniques, alongside the development of the playable levels.</p>
 			</div>
 
 			<div class="breakdown-list">
 				<div class="breakdown-item">
-					<div><img src="images/rogue-directive-gensis/Assets.png" alt="AssetShowcase" loading="lazy"
+					<div><img src="images/rogue-directive-gensis/Assets.png" alt="Modular asset showcase" loading="lazy"
 							decoding="async" /></div>
 					<div class="breakdown-text">
 						<h3>Modular Asset Showcase</h3>
-						<p>A modular asset kit was developed around a consistent grid to support reuse across multiple
-							spaces while maintaining consistent proportions and visual language. <br>
-
-							This workflow allowed environments to be constructed efficiently while providing flexibility
-							for different layouts and gameplay requirements.</p>
+						<p>A modular asset kit was developed around a consistent grid system, establishing standardised
+							proportions and compatibility across architectural pieces. It supported both Orbital Breach
+							and The Vault, with reusable components providing a consistent construction system while
+							allowing variation for each level's distinct layout.</p>
+						<p>Working collaboratively with the other environment artist, we established and followed a
+							shared art bible to align our artistic direction. This helped create a consistent visual
+							language across the environments, so work by different artists felt cohesive within the same
+							game. Reuse and planned variation also supported efficient production without requiring every
+							component to be built from scratch.</p>
 					</div>
 				</div>
 
-				<div class="breakdown-list">
-					<div class="breakdown-item">
-						<div class="project-video-frame"><iframe title="Bio Vegetation Vat | Sci-Fi Environment Prop"
-								frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true"
-								allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking
-								execution-while-out-of-viewport execution-while-not-rendered web-share
-								src="https://sketchfab.com/models/2a2d7d608eca488faa684d2f5947904e/embed?ui_theme=dark"
-								loading="lazy"></iframe>
-						</div>
-						<div class="breakdown-text">
-							<h3>Bio Vegetation Vat</h3>
-							<p>A modular environment prop designed to support both environmental storytelling and
-								gameplay. The Bio Vegetation Vat features breakable glass and was designed to fit within
-								the wider sci-fi biotechnology facility.</p>
-						</div>
+				<div class="breakdown-item" id="level-design">
+					<div><img src="images/rogue-directive-gensis/Cinematic-02.png"
+							alt="Playable environment with modular laboratory spaces and holographic displays"
+							loading="lazy" decoding="async" /></div>
+					<div class="breakdown-text">
+						<h3>Level Design &amp; Playable Implementation</h3>
+						<p>I developed Orbital Breach and The Vault from initial blockout through to final playable
+							implementation. Environment art and level design informed one another as I developed the
+							spatial layouts and composed each environment around the needs of its playable space.</p>
+						<p>The modular kit supported construction of both levels, providing compatible architectural
+							elements that could be arranged and varied for their different layouts. I carried this work
+							through to final set dressing, lighting and presentation within the playable environments,
+							rather than creating assets separately from the levels they were intended to support.</p>
 					</div>
+				</div>
 
-					<div class="breakdown-list">
-						<div class="breakdown-item">
-							<div><img src="images/rogue-directive-gensis/LightingBreakdown.png" alt="Lighting breakdown"
-									loading="lazy" decoding="async" /></div>
-							<div class="breakdown-text">
-								<h3>Lighting &amp; Composition</h3>
-								<p>Lighting was baked in Unity and combined with post-processing to establish the final
-									visual presentation.<br>
+				<div class="breakdown-item">
+					<div class="project-video-frame"><iframe title="Bio Vegetation Vat | Sci-Fi Environment Prop"
+							frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true"
+							allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking
+							execution-while-out-of-viewport execution-while-not-rendered web-share
+							src="https://sketchfab.com/models/2a2d7d608eca488faa684d2f5947904e/embed?ui_theme=dark"
+							loading="lazy"></iframe>
+					</div>
+					<div class="breakdown-text">
+						<h3>Bio Vegetation Vat</h3>
+						<p>The Bio Vegetation Vat was developed as a bespoke environment prop for the sci-fi
+							biotechnology facility. Its design contributes to the setting's environmental storytelling,
+							while the breakable glass gives it gameplay relevance beyond purely decorative set dressing.</p>
+					</div>
+				</div>
 
-									This breakdown compares the final scene (top) against the unlit scene (bottom-left)
-									and Unity's
-									lighting debug view (bottom-right), showing how the lighting setup contributed to
-									the final result.
-								</p>
-							</div>
-						</div>
+				<div class="breakdown-item">
+					<div><img src="images/rogue-directive-gensis/LightingBreakdown.png" alt="Unity lighting breakdown"
+							loading="lazy" decoding="async" /></div>
+					<div class="breakdown-text">
+						<h3>Lighting &amp; Composition</h3>
+						<p>The environments used Unity's built-in lightmapping workflow, combined with
+							post-processing, to establish the final presentation. Baked lighting contributed
+							indirect illumination and contact shading while remaining suitable for real-time
+							gameplay.</p>
+						<p>The breakdown compares the final scene (top), unlit scene (bottom-left) and Unity
+							lighting debug view (bottom-right). It shows how the lighting setup established
+							atmosphere and composition, and how colour contrast helped distinguish important
+							surfaces and environmental features.</p>
+					</div>
+				</div>
 
-						<div class="breakdown-item">
-							<div><img src="images/rogue-directive-gensis/Trimsheet.png" alt="Lighting breakdown"
-									loading="lazy" decoding="async" />
-							</div>
-							<div class="breakdown-text">
-								<h3>Trim Sheets</h3>
-								<p>Wall variations were created using a shared trim sheet workflow to maintain
-									consistent texel density and maximise material reuse.<br>
+				<div class="breakdown-item">
+					<div><img src="images/rogue-directive-gensis/Trimsheet.png" alt="Trim sheet texture breakdown"
+							loading="lazy" decoding="async" /></div>
+					<div class="breakdown-text">
+						<h3>Wall &amp; Floor Variations</h3>
+						<p>Trim sheets were used to create wall and floor variations while maintaining consistent
+							texel density and visual consistency across modular components.</p>
+						<p>Shared textures supported multiple architectural assets and reduced reliance on unique
+							textures. Reusing materials also supported material efficiency and consistent batching
+							opportunities.</p>
+					</div>
+				</div>
 
-									This reduced the number of unique textures required across the environment and
-									improved batching potential while maintaining visual consistency across modular
-									assets.</p>
-							</div>
-						</div>
+				<div class="breakdown-item">
+					<div><img src="images/rogue-directive-gensis/HologramShader.png" alt="Hologram Shader Graph breakdown"
+							loading="lazy" decoding="async" /></div>
+					<div class="breakdown-text">
+						<h3>Hologram Shader Graph</h3>
+						<p>The holographic displays communicated new gameplay mechanics to players in-world, acting
+							as a diegetic tutorial system suited to the sci-fi setting. I created a custom Shader Graph
+							material to give these displays a recognisable holographic treatment: animated scan lines
+							provided a moving screen pattern, while Fresnel effects strengthened the highlights at
+							angled surface edges.</p>
+						<p>This shader treatment helped present new mechanics through the game world, supporting player
+							onboarding without relying entirely on conventional external tutorial UI.</p>
+					</div>
+				</div>
 
-						<div class="breakdown-item">
-							<div><img src="images/rogue-directive-gensis/HologramShader.png" alt="Hologram shader"
-									loading="lazy" decoding="async" />
-							</div>
-							<div class="breakdown-text">
-								<h3>Hologram Shader Graph</h3>
-								<p>A custom Shader Graph material was created for the holographic displays, using
-									animated scan lines and a Fresnel effect to create a dynamic sci-fi material.</p>
-							</div>
-						</div>
-
-						<div class="breakdown-list">
-							<div class="breakdown-item">
-								<div><img src="images/rogue-directive-gensis/ParralaxOcculsion.png"
-										alt="Lighting breakdown" loading="lazy" decoding="async" /></div>
-								<div class="breakdown-text">
-									<h3>Parallax Occlusion Mapping</h3>
-									<p>A custom decal shader using Parallax Occlusion Mapping was used to create the
-										appearance of deeper surface detail without adding additional geometry.<br>
-
-										This allowed detailed wall surfaces to be created while keeping the environment
-										lightweight and suitable for real-time rendering.</p>
-								</div>
-							</div>
-
-						</div>
+				<div class="breakdown-item">
+					<div><img src="images/rogue-directive-gensis/ParralaxOcculsion.png"
+							alt="Parallax Occlusion Mapping breakdown" loading="lazy" decoding="async" /></div>
+					<div class="breakdown-text">
+						<h3>Parallax Occlusion Mapping</h3>
+						<p>During development, wall-running changed from being possible across all walls to being
+							restricted to designated surfaces. Much of the environment artwork had already been
+							completed, and redesigning those walls risked considerable rework as well as compromising
+							the established laboratory aesthetic.</p>
+						<p>To address this, I developed a custom decal shader using Parallax Occlusion Mapping to make
+							the designated surfaces appear damaged, exposing the metallic structure beneath the wall
+							finish. This visually distinguished wall-running surfaces and communicated their gameplay
+							function through the environment while preserving the existing artwork. The parallax effect
+							added the appearance of surface depth without additional geometry; it indicated where the
+							mechanic could be used but did not implement wall-running itself.</p>
+					</div>
+				</div>
+			</div>
 		</section>
 
 	</div>
