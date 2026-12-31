@@ -3417,6 +3417,17 @@ body.homepage #header .hero-role {
 .project-video-frame {
 	width: 100%;
 }
+
+#lightbox-overlay {
+	padding: 1.25rem;
+}
+
+.lightbox-media,
+.lightbox-inner,
+.lightbox-media > img {
+	max-width: calc(100vw - 2.5rem);
+	max-height: calc(100vh - 2.5rem);
+}
 }
 
 @media screen and (max-height: 520px) and (orientation: landscape) {
@@ -3542,21 +3553,44 @@ min-height: 0;
 overflow: hidden;
 }
 .lightbox-media {
-display: flex !important;
-align-items: center;
-justify-content: center;
-max-width: 100%;
-max-height: 100%;
+display: block !important;
+width: fit-content;
+height: fit-content;
+flex: 0 1 auto;
+max-width: calc(100vw - 8rem);
+max-height: calc(100vh - 8rem);
 transform-origin: center;
+transform: translate(0px, 0px) scale(1);
+transition: transform 120ms ease-out;
+will-change: transform;
+user-select: none;
+-webkit-user-select: none;
+touch-action: none;
+-webkit-user-drag: none;
 }
 .lightbox-inner,
 .lightbox-media > img {
 display: block;
 width: auto;
 height: auto;
-max-width: 100%;
+max-width: calc(100vw - 8rem);
 max-height: calc(100vh - 8rem);
 object-fit: contain;
+object-position: center;
+transform: none;
+-webkit-user-drag: none;
+}
+.lightbox-media.is-dragging {
+transition: none;
+cursor: grabbing;
+}
+.lightbox-media.is-zoomed {
+cursor: grab;
+}
+@media (prefers-reduced-motion: reduce) {
+.lightbox-media {
+transition: none;
+}
 }
 #lightbox-close,
 .lightbox-control {
@@ -3566,9 +3600,9 @@ display: grid;
 width: 3rem;
 height: 3rem;
 place-items: center;
-border: 1px solid rgba(255,255,255,0.24);
-border-radius: 50%;
-background: rgba(17,18,16,0.86);
+border: 0;
+border-radius: 0;
+background: transparent;
 color: #fff;
 font: 600 1.35rem "Source Sans Pro", sans-serif;
 line-height: 1;

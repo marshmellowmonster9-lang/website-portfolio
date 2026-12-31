@@ -386,8 +386,8 @@
 				</div>
 				<div class="breakdown-item">
 					<div><img src="images/reveal-the-past/GWRV/Hallway_03.png"
-							alt="Lit interior environment render from Great Witcombe Roman Villa"
-							loading="lazy" decoding="async"></div>
+							alt="Lit interior environment render from Great Witcombe Roman Villa" loading="lazy"
+							decoding="async"></div>
 					<div class="breakdown-text">
 						<h3>Runtime Lighting &amp; Prefab Lightmapping</h3>
 						<p>The application loads site content into the main scene as prefabs, so those objects could
@@ -404,8 +404,8 @@
 				</div>
 				<div class="breakdown-item">
 					<div><video class="project-video" controls data-autoplay="true" data-volume="0" playsinline loop
-							src="images/reveal-the-past/RevealLogo.mp4" aria-label="VFX Graph SDF-based Reveal logo effect"
-							preload="none"></video>
+							src="images/reveal-the-past/RevealLogo.mp4"
+							aria-label="VFX Graph SDF-based Reveal logo effect" preload="none"></video>
 					</div>
 					<div class="breakdown-text">
 						<h3>VFX Graph &amp; Custom Reveal Effect</h3>
@@ -416,7 +416,9 @@
 							a dissolve for the underlying mesh and added emission along its edges to strengthen the
 							reveal. Testing these elements together let me build an effect for the brief rather than
 							relying on a predefined treatment.</p>
-						<p>The accompanying clip demonstrates this workflow using the Reveal logo as an example. An SDF generated from the logo's model shapes the VFX Graph particle effect, while a custom dissolve shader reveals the underlying mesh.</p>
+						<p>The accompanying clip demonstrates this workflow using the Reveal logo as an example. An SDF
+							generated from the logo's model shapes the VFX Graph particle effect, while a custom
+							dissolve shader reveals the underlying mesh.</p>
 					</div>
 				</div>
 				<div class="breakdown-item">
@@ -431,7 +433,7 @@
 							prepare characters and animations for AR interactions in Character Creator 4, iClone
 							and Blender.
 							I began with the Headshot plugin, but automated results varied. Recreating facial
-							appearances manually in Character Creator gave me a more consistent basis for the cast.</p>
+							appearances manually in Character Creator gave me a more control and consistent basis for the characters.</p>
 						<p>To work around wardrobe limitations, I learned to create custom clothing and hair,
 							extracted suitable garments from existing asset packs and combined reusable components
 							with my own assets. I built a modular clothing and hair library that makes later character
@@ -439,20 +441,20 @@
 					</div>
 				</div>
 				<div class="breakdown-item">
-					<div><img class="lipsync-placeholder" src="images/reveal-the-past/GWRV/Armoury.png"
-							alt="Existing project image used temporarily while lip-sync comparison media is prepared"
-							loading="lazy" decoding="async"></div>
+					<div><video class="project-video" controls data-autoplay="true" data-volume="0" playsinline loop
+							src="images/reveal-the-past/LipSync.mp4" aria-label="Reveal character in a scene"
+							preload="none"></video></div>
 					<div class="breakdown-text">
 						<h3>Lip-Sync &amp; Dynamic Text-to-Speech</h3>
 						<p>Achieving lip-sync for Character Creator characters required a workflow for speech that
-							was not pre-baked. I researched and tested alternatives, then identified an existing
+							was not pre-baked as character needed to dynamically respond to users. I researched and
+							tested alternatives, then identified an existing
 							open-source text-to-speech repository originally developed for VRChat. I adapted its
 							approach to work with Character Creator characters; I did not create the original
-							repository or the underlying speech technology.</p>
+							repository.</p>
 						<p>I compared the resulting lip-sync with Character Creator's AccuLIPS system and found
 							comparable results in my testing. This demonstrated that the adapted workflow could
-							support dynamically generated speech with quality comparable to pre-baked dialogue.
-							The image is a temporary project placeholder, not a lip-sync comparison.</p>
+							support dynamically generated speech with quality comparable to pre-baked dialogue.</p>
 					</div>
 				</div>
 			</div>

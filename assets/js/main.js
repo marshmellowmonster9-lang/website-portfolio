@@ -364,47 +364,109 @@ try {
 			var lightboxZoom = 1;
 			var lightboxPanX = 0;
 			var lightboxPanY = 0;
-			var touchZoomDistance = null;
-			var dragState = { active: false, startX: 0, startY: 0, panX: 0, panY: 0, moved: false };
+			var lightboxPointers = {};
+			var pinchState = null;
+			var suppressLightboxClick = false;
+			var dragState = { active: false, pointerId: null, media: null, startX: 0, startY: 0, panX: 0, panY: 0, panLimits: null, moved: false };
 
 			function getLightboxSource(element) {
 				if (!element || !element.length) return '';
 				return (element.attr('data-lightbox-src') || element.attr('data-full-src') || element.attr('data-hires-src') || element.attr('src') || '').trim();
 			}
 
+			function stopLightboxDrag() {
+				if (dragState.media) $(dragState.media).removeClass('is-dragging');
+				dragState = { active: false, pointerId: null, media: null, startX: 0, startY: 0, panX: 0, panY: 0, panLimits: null, moved: false };
+			}
+
 			function resetLightboxZoom() {
+				stopLightboxDrag();
+				lightboxPointers = {};
+				pinchState = null;
 				lightboxZoom = 1;
 				lightboxPanX = 0;
 				lightboxPanY = 0;
-				dragState = { active: false, startX: 0, startY: 0, panX: 0, panY: 0, moved: false };
 				var $media = $('#lightbox-content .lightbox-media');
 				if ($media.length) {
-					$media.removeClass('is-zoomed is-dragging').css('transform', 'translate(0px, 0px) scale(1)').css('cursor', 'zoom-in');
+					$media.removeClass('is-zoomed is-dragging').css('transform', 'translate3d(0px, 0px, 0) scale(1)');
 				}
 			}
 
-			function clampLightboxPan() {
-				var $media = $('#lightbox-content .lightbox-media');
-				if (!$media.length) return;
-				var maxX = Math.max(0, $media[0].offsetWidth * (lightboxZoom - 1) * 0.5);
-				var maxY = Math.max(0, $media[0].offsetHeight * (lightboxZoom - 1) * 0.5);
+			function getLightboxPanLimits(media) {
+				var content = document.getElementById('lightbox-content');
+				if (!media || !content) return null;
+				return {
+					mediaWidth: media.offsetWidth,
+					mediaHeight: media.offsetHeight,
+					contentWidth: content.clientWidth,
+					contentHeight: content.clientHeight
+				};
+			}
+
+			function clampLightboxPan(media, panLimits) {
+				panLimits = panLimits || getLightboxPanLimits(media);
+				if (!panLimits) return;
+				var maxX = Math.max(0, (panLimits.mediaWidth * lightboxZoom - panLimits.contentWidth) * 0.5);
+				var maxY = Math.max(0, (panLimits.mediaHeight * lightboxZoom - panLimits.contentHeight) * 0.5);
 				lightboxPanX = Math.max(-maxX, Math.min(maxX, lightboxPanX));
 				lightboxPanY = Math.max(-maxY, Math.min(maxY, lightboxPanY));
 			}
 
-			function applyLightboxZoom() {
-				var $media = $('#lightbox-content .lightbox-media');
-				if (!$media.length) return;
+			function applyLightboxZoom(media, panLimits) {
+				if (!media) return;
 				if (lightboxZoom <= 1) {
-					resetLightboxZoom();
-					return;
+					lightboxZoom = 1;
+					lightboxPanX = 0;
+					lightboxPanY = 0;
+					$(media).removeClass('is-zoomed');
+				} else {
+					clampLightboxPan(media, panLimits);
+					$(media).addClass('is-zoomed');
 				}
-				clampLightboxPan();
-				$media
-					.addClass('is-zoomed')
-					.removeClass('is-dragging')
-					.css('transform', 'translate(' + lightboxPanX + 'px, ' + lightboxPanY + 'px) scale(' + lightboxZoom + ')')
-					.css('cursor', 'grab');
+				media.style.transform = 'translate3d(' + lightboxPanX + 'px, ' + lightboxPanY + 'px, 0) scale(' + lightboxZoom + ')';
+			}
+
+			function zoomLightboxAt(media, nextZoom, centerX, centerY) {
+				var oldZoom = lightboxZoom;
+				lightboxZoom = Math.max(1, Math.min(5, nextZoom));
+				var ratio = lightboxZoom / oldZoom;
+				lightboxPanX = centerX - (centerX - lightboxPanX) * ratio;
+				lightboxPanY = centerY - (centerY - lightboxPanY) * ratio;
+				applyLightboxZoom(media);
+			}
+
+			function getLightboxMedia(target) {
+				var media = target && target.closest ? target.closest('.lightbox-media') : null;
+				return media && document.getElementById('lightbox-content').contains(media) ? media : null;
+			}
+
+			function captureLightboxPointer(media, event) {
+				if (media.setPointerCapture) media.setPointerCapture(event.pointerId);
+			}
+
+			function startLightboxDrag(media, event) {
+				dragState = {
+					active: true,
+					pointerId: event.pointerId,
+					media: media,
+					startX: event.clientX,
+					startY: event.clientY,
+					panX: lightboxPanX,
+					panY: lightboxPanY,
+					panLimits: getLightboxPanLimits(media),
+					moved: false
+				};
+				media.classList.add('is-dragging');
+			}
+
+			function getPointerDistance(first, second) {
+				var dx = second.x - first.x;
+				var dy = second.y - first.y;
+				return Math.sqrt(dx * dx + dy * dy);
+			}
+
+			function getPointerCenter(first, second) {
+				return { x: (first.x + second.x) * 0.5, y: (first.y + second.y) * 0.5 };
 			}
 
 			function renderLightbox() {
@@ -422,7 +484,7 @@ try {
 			// it remains anchored to the bottom of the media when zooming/panning (it will move with the image).
 			if (tag === 'img' || source.match(/\.(png|jpe?g|webp|avif|gif|bmp|svg)$/i)) {
 				var $frame = $('<div class="lightbox-media" style="position:relative; display:inline-block;"></div>');
-				var $inner = $('<img class="lightbox-inner" alt="">').attr('src', source).attr('alt', $element.attr('alt') || 'Project image');
+				var $inner = $('<img class="lightbox-inner" alt="" draggable="false">').attr('src', source).attr('alt', $element.attr('alt') || 'Project image');
 				$inner.appendTo($frame);
 				if (lightboxCaption) {
 					$('<p class="lightbox-caption-inside"></p>').text(lightboxCaption).appendTo($frame);
@@ -441,7 +503,7 @@ try {
 				$frame.appendTo($content);
 			} else {
 				var $frame = $('<div class="lightbox-media" style="position:relative; display:inline-block;"></div>');
-				$('<img alt="">').attr('src', source).appendTo($frame);
+				$('<img alt="" draggable="false">').attr('src', source).appendTo($frame);
 				if (lightboxCaption) $('<p class="lightbox-caption-inside"></p>').text(lightboxCaption).appendTo($frame);
 				$frame.appendTo($content);
 			}
@@ -485,7 +547,9 @@ try {
 				lightboxZoom = 1;
 				lightboxPanX = 0;
 				lightboxPanY = 0;
-				dragState = { active: false, startX: 0, startY: 0, panX: 0, panY: 0, moved: false };
+				stopLightboxDrag();
+				lightboxPointers = {};
+				pinchState = null;
 				lightboxIndex = 0;
 			}
 
@@ -512,58 +576,148 @@ try {
 				if ($('#lightbox-overlay').hasClass('visible') && e.key === 'ArrowRight') moveLightbox(1);
 			});
 
-			$(document).on('wheel', '#lightbox-content .lightbox-media', function(e) {
-				e.preventDefault();
-				var originalEvent = e.originalEvent;
-				if (!originalEvent) return;
-				var $media = $(this);
-				var rect = this.getBoundingClientRect();
-				var cursorX = originalEvent.clientX - (rect.left + rect.width * 0.5);
-				var cursorY = originalEvent.clientY - (rect.top + rect.height * 0.5);
-				var oldZoom = lightboxZoom;
-				var nextZoom = Math.max(1, Math.min(5, oldZoom * (originalEvent.deltaY < 0 ? 1.12 : 0.89)));
-				var ratio = nextZoom / oldZoom;
-				lightboxPanX = cursorX - (cursorX - lightboxPanX) * ratio;
-				lightboxPanY = cursorY - (cursorY - lightboxPanY) * ratio;
-				lightboxZoom = nextZoom;
-				applyLightboxZoom();
-			});
+			document.addEventListener('pointerdown', function() {
+				suppressLightboxClick = false;
+			}, true);
+			document.addEventListener('click', function(event) {
+				if (!suppressLightboxClick) return;
+				suppressLightboxClick = false;
+				if (event.detail === 0) return;
+				var overlay = document.getElementById('lightbox-overlay');
+				if (overlay && overlay.classList.contains('visible')) {
+					event.preventDefault();
+					event.stopImmediatePropagation();
+				}
+			}, true);
+
+			var lightboxContent = document.getElementById('lightbox-content');
+			lightboxContent.addEventListener('wheel', function(event) {
+				var media = getLightboxMedia(event.target);
+				if (!media) return;
+				event.preventDefault();
+				var rect = lightboxContent.getBoundingClientRect();
+				var cursorX = event.clientX - (rect.left + rect.width * 0.5);
+				var cursorY = event.clientY - (rect.top + rect.height * 0.5);
+				zoomLightboxAt(media, lightboxZoom * (event.deltaY < 0 ? 1.12 : 0.89), cursorX, cursorY);
+			}, { passive: false });
 
 			$(document).on('dblclick', '#lightbox-content .lightbox-media', function(e) {
 				e.preventDefault();
 				resetLightboxZoom();
 			});
 
-			$(document).on('pointerdown', '#lightbox-content .lightbox-media', function(e) {
-				if (lightboxZoom <= 1 || e.button > 0) return;
-				dragState = {
-					active: true,
-					startX: e.clientX,
-					startY: e.clientY,
-					panX: lightboxPanX,
-					panY: lightboxPanY,
-					moved: false
-				};
-				$(this).addClass('is-dragging').css('cursor', 'grabbing');
-				this.setPointerCapture && this.setPointerCapture(e.pointerId);
+			lightboxContent.addEventListener('dragstart', function(event) {
+				if (getLightboxMedia(event.target)) event.preventDefault();
 			});
 
-			$(document).on('pointermove', '#lightbox-content .lightbox-media', function(e) {
-				if (!dragState.active) return;
-				e.preventDefault();
-				var dx = e.clientX - dragState.startX;
-				var dy = e.clientY - dragState.startY;
-				if (Math.abs(dx) + Math.abs(dy) > 2) dragState.moved = true;
+			lightboxContent.addEventListener('pointerdown', function(event) {
+				var media = getLightboxMedia(event.target);
+				if (!media || (event.pointerType === 'mouse' && event.button !== 0)) return;
+				if (event.pointerType === 'touch') {
+					lightboxPointers[event.pointerId] = { x: event.clientX, y: event.clientY, media: media };
+					captureLightboxPointer(media, event);
+					var pointerIds = Object.keys(lightboxPointers);
+					if (pointerIds.length === 2 && lightboxPointers[pointerIds[0]].media === media && lightboxPointers[pointerIds[1]].media === media) {
+						stopLightboxDrag();
+						var first = lightboxPointers[pointerIds[0]];
+						var second = lightboxPointers[pointerIds[1]];
+						var center = getPointerCenter(first, second);
+						var rect = lightboxContent.getBoundingClientRect();
+						pinchState = {
+							pointerIds: pointerIds,
+							distance: Math.max(1, getPointerDistance(first, second)),
+							zoom: lightboxZoom,
+							panX: lightboxPanX,
+							panY: lightboxPanY,
+							centerX: center.x - (rect.left + rect.width * 0.5),
+							centerY: center.y - (rect.top + rect.height * 0.5),
+							contentCenterX: rect.left + rect.width * 0.5,
+							contentCenterY: rect.top + rect.height * 0.5,
+							panLimits: getLightboxPanLimits(media),
+							media: media,
+							moved: false
+						};
+					} else if (pointerIds.length === 1 && lightboxZoom > 1) {
+						startLightboxDrag(media, event);
+					}
+					event.preventDefault();
+					return;
+				}
+				if (lightboxZoom <= 1) return;
+				startLightboxDrag(media, event);
+				captureLightboxPointer(media, event);
+				event.preventDefault();
+			});
+
+			document.addEventListener('pointermove', function(event) {
+				var pointer = lightboxPointers[event.pointerId];
+				if (pointer) {
+					pointer.x = event.clientX;
+					pointer.y = event.clientY;
+				}
+				if (pinchState && pinchState.pointerIds.indexOf(String(event.pointerId)) !== -1) {
+					var first = lightboxPointers[pinchState.pointerIds[0]];
+					var second = lightboxPointers[pinchState.pointerIds[1]];
+					if (!first || !second) return;
+					var center = getPointerCenter(first, second);
+					var centerX = center.x - pinchState.contentCenterX;
+					var centerY = center.y - pinchState.contentCenterY;
+					var distance = getPointerDistance(first, second);
+					if (Math.abs(distance - pinchState.distance) > 2
+						|| Math.abs(centerX - pinchState.centerX) + Math.abs(centerY - pinchState.centerY) > 2) {
+						pinchState.moved = true;
+						suppressLightboxClick = true;
+					}
+					var nextZoom = pinchState.zoom * distance / pinchState.distance;
+					var ratio = Math.max(1, Math.min(5, nextZoom)) / pinchState.zoom;
+					lightboxZoom = Math.max(1, Math.min(5, nextZoom));
+					lightboxPanX = centerX - (pinchState.centerX - pinchState.panX) * ratio;
+					lightboxPanY = centerY - (pinchState.centerY - pinchState.panY) * ratio;
+					applyLightboxZoom(pinchState.media, pinchState.panLimits);
+					event.preventDefault();
+					return;
+				}
+				if (!dragState.active || event.pointerId !== dragState.pointerId) return;
+				var dx = event.clientX - dragState.startX;
+				var dy = event.clientY - dragState.startY;
+				if (Math.abs(dx) + Math.abs(dy) > 2) {
+					dragState.moved = true;
+					suppressLightboxClick = true;
+				}
 				lightboxPanX = dragState.panX + dx;
 				lightboxPanY = dragState.panY + dy;
-				applyLightboxZoom();
+				applyLightboxZoom(dragState.media, dragState.panLimits);
+				event.preventDefault();
 			});
 
-			$(document).on('pointerup pointercancel', '#lightbox-content .lightbox-media', function(e) {
-				if (!dragState.active) return;
-				dragState.active = false;
-				$(this).removeClass('is-dragging').css('cursor', 'grab');
-				this.releasePointerCapture && this.releasePointerCapture(e.pointerId);
+			function endLightboxPointer(event) {
+				if (lightboxPointers[event.pointerId]) delete lightboxPointers[event.pointerId];
+				if (pinchState && pinchState.pointerIds.indexOf(String(event.pointerId)) !== -1) {
+					if (pinchState.moved) suppressLightboxClick = true;
+					pinchState = null;
+					stopLightboxDrag();
+					var remainingIds = Object.keys(lightboxPointers);
+					if (remainingIds.length === 1 && lightboxZoom > 1) {
+						var remaining = lightboxPointers[remainingIds[0]];
+						startLightboxDrag(remaining.media, {
+							pointerId: Number(remainingIds[0]),
+							clientX: remaining.x,
+							clientY: remaining.y
+						});
+					}
+				} else if (dragState.active && event.pointerId === dragState.pointerId) {
+					if (dragState.moved) suppressLightboxClick = true;
+					stopLightboxDrag();
+				}
+			}
+
+			document.addEventListener('pointerup', endLightboxPointer);
+			document.addEventListener('pointercancel', endLightboxPointer);
+			document.addEventListener('lostpointercapture', endLightboxPointer);
+			window.addEventListener('blur', function() {
+				stopLightboxDrag();
+				lightboxPointers = {};
+				pinchState = null;
 			});
 
 			function configureProjectVideo($video) {
